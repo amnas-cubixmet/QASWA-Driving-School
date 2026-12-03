@@ -47,12 +47,12 @@ async function read(p: Props) {
 }
 export async function generateMetadata(p: Props) {
   const { m, portal } = await read(p),
-    title = [
-      portal ? portalCopy(portal,m).title : m ? "ഡ്രൈവിംഗ് പരിശീലനം" : "Driver training",
-      b.name,
-      b.locality || "Kerala",
-    ].join(" | "),
-    description = portal ? portalCopy(portal,m).description : desc[0][m],
+    title = portal ? portalCopy(portal,m).title + " | " + b.name : m
+      ? "മണ്ണാർക്കാട് ഡ്രൈവിംഗ് സ്കൂൾ | QASWA Driving School"
+      : "QASWA Driving School in Mannarkkad, Palakkad | Driving Classes",
+    description = portal ? portalCopy(portal,m).description : m
+      ? "മണ്ണാർക്കാട് നടമാളിക റോഡിൽ പെയിന്റ് ഹൗസിന് മുകളിലുള്ള QASWA Driving School. ക്ലാസുകൾക്കും അഡ്മിഷനും ബന്ധപ്പെടാം. റോഡ് ചിഹ്നങ്ങളും ലേണേഴ്സ് പരിശീലന പരീക്ഷയും മലയാളത്തിൽ."
+      : "Find QASWA Driving School above Paint House on Nadamalika Road, Mannarkkad, Palakkad. Ask about classes and admissions or practise road signs online.",
     url = portal ? portalPath(portal,m) : path(0, m);
   return {
     title,
@@ -159,7 +159,10 @@ export default async function Page(p: Props) {
     "@type": "LocalBusiness",
     "@id": base + "/#school",
     name: b.name,
-    address: b.address,
+    address: { "@type":"PostalAddress", streetAddress:b.street, addressLocality:b.locality, addressRegion:"Kerala", postalCode:"678582", addressCountry:"IN" },
+    contactPoint: {"@type":"ContactPoint", telephone:b.secondary, contactType:"customer enquiries"},
+    sameAs: [b.instagram],
+    image: ["signboard","classroom","reception","demonstration"].map(id => base + "/" + id + ".webp"),
     telephone: b.phone,
     url: base,
     logo: base + "/horizontal.svg",
@@ -235,10 +238,10 @@ export default async function Page(p: Props) {
                     {b.locality ? (
                       <>
                         <MapPin size={16} />
-                        {b.locality}
+                        {t(b.locality,"മണ്ണാർക്കാട്, പാലക്കാട്")}
                       </>
                     ) : (
-                      t("QASWA DRIVING SCHOOL", "ഖസ്‌വ ഡ്രൈവിംഗ് സ്കൂൾ")
+                      t("QASWA DRIVING SCHOOL", "QASWA ഡ്രൈവിംഗ് സ്കൂൾ")
                     )}
                   </div>
                   <h1>
@@ -376,20 +379,26 @@ export default async function Page(p: Props) {
                 </div>
               </section>
             <section id="gallery">
-                  <h2>{t("Learning in pictures", "പഠനം ചിത്രങ്ങളിലൂടെ")}</h2>
-                  <p>{desc[4][m]}</p>
+              <h2>{t("Our driving school in Mannarkkad","മണ്ണാർക്കാട്ടിലെ ഞങ്ങളുടെ ഡ്രൈവിംഗ് സ്കൂൾ")}</h2>
               <div className="split">
-                {[0, 1, 2, 3, 4].map((j) => (
-                  <figure key={j}>
-                    {photo(j)}
-                    <figcaption>{alt[j]}</figcaption>
-                  </figure>
-                ))}
+                {[
+                  ["signboard", t("QASWA above Paint House on Nadamalika Road","നടമാളിക റോഡിൽ പെയിന്റ് ഹൗസിന് മുകളിൽ QASWA")],
+                  ["reception", t("First-floor reception","ഒന്നാം നിലയിലെ റിസപ്ഷൻ")],
+                  ["classroom", t("Classroom with road sign charts","റോഡ് ചിഹ്നങ്ങളുടെ ചാർട്ടുകളുള്ള ക്ലാസ് മുറി")],
+                  ["demonstration", t("Vehicle controls in the demonstration room","പരിശീലന മുറിയിലെ വാഹന നിയന്ത്രണ സംവിധാനങ്ങൾ")],
+                ].map(([id,label]) => <figure key={id}>
+                  <Image src={"/"+id+".webp"} width={960} height={720} sizes="(max-width: 760px) 92vw, 46vw" style={{width:"100%",height:"auto"}} alt={label}/>
+                  <figcaption>{label}</figcaption>
+                </figure>)}
               </div>
             </section>
             <section className="narrow" id="faq">
               <h2>{t("Common questions", "പതിവ് ചോദ്യങ്ങൾ")}</h2>
-              {faq.map(([q, a]) => (
+              {[
+                [["Where is QASWA in Mannarkkad?", "മണ്ണാർക്കാട് QASWA എവിടെയാണ്?"],[b.address,b.addressMl]],
+                [["How can I check class times and admission documents?", "ക്ലാസ് സമയവും അഡ്മിഷന് വേണ്ട രേഖകളും എങ്ങനെ അറിയാം?"],["Call 97447 18293 or 81579 69270. For WhatsApp enquiries use 97447 18293. Confirm the current requirements before visiting.","97447 18293 അല്ലെങ്കിൽ 81579 69270 എന്ന നമ്പറിൽ വിളിക്കാം. വാട്സ്ആപ്പിൽ 97447 18293 എന്ന നമ്പറിൽ ചോദിക്കാം. വരുന്നതിന് മുമ്പ് വിവരങ്ങൾ ഉറപ്പാക്കുക."]],
+                ...faq
+              ].map(([q, a]) => (
                 <details key={q[0]}>
                   <summary>{q[m]}</summary>
                   <p>{a[m]}</p>
@@ -408,9 +417,14 @@ export default async function Page(p: Props) {
                         "സന്ദേശം തയ്യാറാക്കി പകർത്താം. ഇവിടെ നിന്ന് നേരിട്ട് അയയ്ക്കാൻ ഇപ്പോൾ കഴിയില്ല.",
                       )}
                 </p>
-                {b.address}
+                <address>{t(b.address,b.addressMl)}</address>
+                <p>{t("Call before visiting to confirm office hours and the entrance.","വരുന്നതിന് മുമ്പ് ഓഫീസ് സമയവും പ്രവേശനവഴിയും വിളിച്ച് ഉറപ്പാക്കാം.")}</p>
+                <div className="actions">
+                  <a className="reference-link" href={b.instagram}>Instagram</a>
+                  {!b.coordinates && <a className="reference-link" href="https://www.google.com/maps/dir/?api=1&destination=Paint%20House%2C%20Nadamalika%20Road%2C%20Mannarkkad%2C%20Kerala%20678582">{t("Get directions to Paint House (landmark)","പെയിന്റ് ഹൗസിലേക്കുള്ള വഴി")}</a>}
+                </div>
                 <p>
-                  {b.phone && <a className="reference-link" href={callHref}>{b.phone}</a>} {b.hours}
+                  {b.phone && <a className="reference-link" href={callHref}>+91 97447 18293</a>}<br/><a className="reference-link" href={"tel:"+b.secondary}>+91 81579 69270</a> {b.hours}
                 </p>
                 <div className="actions">
                   {call}
@@ -470,7 +484,7 @@ export default async function Page(p: Props) {
                 ),
             )}
           </div>
-          {b.phone && <div className="actions footer-contact">{call}{chat}<a href={callHref}>{b.phone}</a></div>}
+          {b.phone && <div className="actions footer-contact">{call}{chat}<a href={callHref}>+91 97447 18293</a><a href={"tel:"+b.secondary}>+91 81579 69270</a><a href={b.instagram}>Instagram</a></div>}
           <small>{desc[4][m]}</small>
         </div>
       </footer>

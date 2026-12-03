@@ -1,12 +1,13 @@
-// Set only after confirming the school's official WhatsApp and call number.
-const rawContact = (process.env.NEXT_PUBLIC_QASWA_CONTACT_NUMBER || "").replace(/[\s()+-]/g, "");
-const contactDigits = /^91[6-9][0-9]{9}$/.test(rawContact) ? rawContact : "";
 export const b = {
   name: "QASWA DRIVING SCHOOL",
-  phone: contactDigits ? "+" + contactDigits : "",
-  whatsapp: contactDigits,
-  locality: "",
-  address: "",
+  phone: "+919744718293",
+  secondary: "+918157969270",
+  whatsapp: "919744718293",
+  instagram: "https://www.instagram.com/qaswa_driving_school/",
+  locality: "Mannarkkad, Palakkad",
+  street: "First floor, Toot Centre Building, Nadamalika Road, above Paint House, near Mannarkkad Sub Registrar Office",
+  address: "First floor, Toot Centre Building, Nadamalika Road, above Paint House, near Mannarkkad Sub Registrar Office, Mannarkkad, Palakkad, Kerala 678582, India.",
+  addressMl: "പാലക്കാട് ജില്ലയിലെ മണ്ണാർക്കാട് നടമാളിക റോഡിൽ സബ് രജിസ്ട്രാർ ഓഫീസിന് സമീപം, പെയിന്റ് ഹൗസിന് മുകളിൽ ടൂട്ട് സെന്റർ ബിൽഡിംഗിന്റെ ഒന്നാം നില. കേരളം, പിൻ 678582.",
   hours: "",
   coordinates: "",
   profile: "",
@@ -43,18 +44,11 @@ export const enabled = (i: number) =>
   i >= 0 && (i < 9 || (i === 9 ? b.car : b.bike));
 export const path = (i: number, m: number) =>
   "/" + [m ? "ml" : "", routes[i]].filter(Boolean).join("/");
-export const base =
-  process.env.SITE_URL?.replace(/\/$/, "") || "https://qaswa-driving-school.vercel.app";
-export const live = !!(
-  process.env.APPROVED === "true" &&
-  base.startsWith("https://") &&
-  b.locality &&
-  b.address &&
-  b.phone
-);
+export const base = "https://qaswa-driving-school.vercel.app";
+export const live = process.env.VERCEL_ENV !== "preview" && process.env.NODE_ENV === "production";
 export const hello = [
-  "Hello QASWA Driving School, I would like to know more about your driving courses and admission details. Please share more information.",
-  "നമസ്കാരം, QASWA ഡ്രൈവിംഗ് സ്കൂളിലെ ഡ്രൈവിംഗ് ക്ലാസുകളെയും അഡ്മിഷനെയും കുറിച്ച് കൂടുതൽ വിവരങ്ങൾ അറിയാൻ താൽപര്യമുണ്ട്. ദയവായി വിവരങ്ങൾ അറിയിക്കാമോ?",
+  "Hello QASWA Driving School, I would like to know more about your driving classes and admission details.",
+  "ഹലോ QASWA Driving School, ഡ്രൈവിംഗ് ക്ലാസുകളെക്കുറിച്ചും അഡ്മിഷൻ വിവരങ്ങളെക്കുറിച്ചും കൂടുതൽ അറിയാൻ ആഗ്രഹിക്കുന്നു.",
 ];
 export const wa = (message: string) =>
   b.whatsapp ? "https://wa.me/" + b.whatsapp + "?text=" + encodeURIComponent(message) : "#contact";

@@ -5,7 +5,7 @@ export const descriptions = [
   ],
   [
     "QASWA DRIVING SCHOOL is a driver training business. Start here to plan your first lessons and explore road safety in English or Malayalam.",
-    "ഖസ്‌വ ഡ്രൈവിംഗ് സ്കൂൾ വാഹന പരിശീലന സ്ഥാപനമാണ്. ക്ലാസിന് തയ്യാറെടുക്കാനും റോഡ് സുരക്ഷയെക്കുറിച്ച് പഠിക്കാനും ഇവിടെ മലയാളത്തിലും ഇംഗ്ലീഷിലും വിവരങ്ങളുണ്ട്.",
+    "QASWA ഡ്രൈവിംഗ് സ്കൂൾ വാഹന പരിശീലന സ്ഥാപനമാണ്. ക്ലാസിന് തയ്യാറെടുക്കാനും റോഡ് സുരക്ഷയെക്കുറിച്ച് പഠിക്കാനും ഇവിടെ മലയാളത്തിലും ഇംഗ്ലീഷിലും വിവരങ്ങളുണ്ട്.",
   ],
   [
     "Discuss the vehicle you want to learn, your experience and when you can practise. Confirm class availability and admission requirements before joining.",

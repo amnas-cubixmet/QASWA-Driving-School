@@ -1,5 +1,9 @@
-import { base, path } from "./business";
-const pages=["signs-practice","signs-practice/road-signs","signs-practice/practice-test"];
-export default function sitemap() {
-  return [0,1].flatMap(m=>[{url:base+path(0,m)},...pages.map(page=>({url:base+path(0,m).replace(/\/$/,"")+"/"+page}))]);
+import type { MetadataRoute } from "next";
+import { base } from "./business";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return ["", "/signs-practice", "/signs-practice/road-signs", "/signs-practice/practice-test"].flatMap(route => {
+    const languages = { "en-IN": base + (route || "/"), "ml-IN": base + "/ml" + route };
+    return Object.values(languages).map(url => ({ url, alternates: { languages } }));
+  });
 }
