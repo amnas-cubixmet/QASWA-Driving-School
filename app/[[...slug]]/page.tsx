@@ -18,6 +18,8 @@ import {
   enabled,
   wa,
   hello,
+  callHref,
+  courseMessage,
   live,
 } from "../business";
 import { descriptions as desc, faq, sources } from "../copy";
@@ -81,7 +83,7 @@ export default async function Page(p: Props) {
     u = (j:number) => j === 7 ? portalPath("signs-practice",m) : anchor(j),
     name = (j: number) => titles[j][m];
   const action = (j: number, s = name(j), cls = "btn") => (
-    <a className={cls} href={u(j)}>
+    <a className={cls} href={j === 5 && b.whatsapp ? wa(hello[m]) : u(j)}>
       {s}
     </a>
   );
@@ -141,7 +143,7 @@ export default async function Page(p: Props) {
               <small>
                 {
                   [
-                    t("Steps, documents & fees", "നടപടികളും ഫീസും"),
+                    t("Steps & documents", "നടപടികളും രേഖകളും"),
                     t("Check your knowledge", "അറിവ് പരിശോധിക്കാം"),
                     t("Prepare for test day", "പരീക്ഷയ്ക്ക് തയ്യാറാകാം"),
                   ][k]
@@ -174,13 +176,13 @@ export default async function Page(p: Props) {
   const chat = b.whatsapp && (
     <a className="btn chat" href={wa(hello[m])}>
       <MessageCircle />
-      WhatsApp
+      {t("WhatsApp", "വാട്സ്ആപ്പ്")}
     </a>
   );
   const call = b.phone && (
-    <a className="btn" href={"tel:" + b.phone}>
+    <a className="btn" href={callHref}>
       <Phone size={18} />
-      {t("Call", "വിളിക്കാം")}
+      {t("Call Now", "വിളിക്കൂ")}
     </a>
   );
   return (
@@ -212,7 +214,7 @@ export default async function Page(p: Props) {
             <Languages size={17} />
             {m ? "English" : "മലയാളം"}
           </a>
-          {action(5, ask)}
+          <div className="header-contact">{call}{chat || action(5, ask)}</div>
           <Mobile m={m}>{nav}</Mobile>
         </div>
       </header>
@@ -313,11 +315,11 @@ export default async function Page(p: Props) {
                       {name(j)}
                     </h3>
                     <p>{desc[j][m]}</p>
-                    {action(5, ask)}
+                    <a className="btn" href={b.whatsapp ? wa(courseMessage(j, m)) : "#contact"}>{t("Course Enquiry", "ക്ലാസ് വിവരങ്ങൾ")}</a>
                   </article>
                 ))}
               </div>}
-              {action(5, ask)}
+              {action(5, t("Book Driving Classes", "ഡ്രൈവിംഗ് ക്ലാസിന് ചേരാം"))}
             </section>
             <section className="panel">
               <h2>{t("Study in your language", "നിങ്ങളുടെ ഭാഷയിൽ പഠിക്കാം")}</h2>
@@ -353,34 +355,8 @@ export default async function Page(p: Props) {
               </p>
               <p>
                 {t(
-                  "After holding it for at least 30 days, apply on Sarathi for a driving licence. Pay and book the test as directed. Attend while your learner’s licence is valid with the specified documents and a vehicle of the right class. The licensing authority decides the result.",
-                  "ലേണേഴ്സ് എടുത്ത് കുറഞ്ഞത് 30 ദിവസം കഴിഞ്ഞ് സാരഥിയിൽ ഡ്രൈവിംഗ് ലൈസൻസിന് അപേക്ഷിക്കാം. നിർദ്ദേശപ്രകാരം ഫീസ് അടച്ച് ടെസ്റ്റ് ബുക്ക് ചെയ്യുക. ലേണേഴ്സിന്റെ കാലാവധിക്കുള്ളിൽ ആവശ്യപ്പെട്ട രേഖകളും ശരിയായ വിഭാഗത്തിലെ വാഹനവുമായി എത്തുക. ഫലം തീരുമാനിക്കുന്നത് ലൈസൻസിംഗ് അതോറിറ്റിയാണ്.",
-                )}
-              </p>
-              <h3>{t("Government base fees", "അടിസ്ഥാന സർക്കാർ ഫീസ്")}</h3>
-              {(m
-                ? [
-                    "ലേണേഴ്സ് അനുവദിക്കാൻ, ഓരോ വിഭാഗത്തിനും",
-                    "ലേണേഴ്സ് പരീക്ഷ / പുനഃപരീക്ഷ",
-                    "ഡ്രൈവിംഗ് ടെസ്റ്റ് / പുനഃപരീക്ഷ, ഓരോ വിഭാഗത്തിനും",
-                    "ഡ്രൈവിംഗ് ലൈസൻസ് അനുവദിക്കാൻ",
-                  ]
-                : [
-                    "Learner’s licence issue, per class",
-                    "Learner test or retest",
-                    "Driving test or retest, per class",
-                    "Driving licence issue",
-                  ]
-              ).map((s, k) => (
-                <div className="fee" key={s}>
-                  {s}
-                  <strong>₹{[150, 50, 300, 200][k]}</strong>
-                </div>
-              ))}
-              <p>
-                {t(
-                  "Central schedule only. Kerala service charges may apply. Check the final amount on Sarathi. School tuition is separate.",
-                  "കേന്ദ്ര നിരക്കുകളാണിവ. കേരളത്തിൽ സേവന നിരക്കുകൾ കൂടിയേക്കാം. അന്തിമ തുക സാരഥിയിൽ പരിശോധിക്കുക. സ്കൂളിലെ പരിശീലന ഫീസ് വേറെയാണ്.",
+                  "After holding it for at least 30 days, apply on Sarathi for a driving licence. Book the test as directed. Attend while your learner’s licence is valid with the specified documents and a vehicle of the right class. The licensing authority decides the result.",
+                  "ലേണേഴ്സ് എടുത്ത് കുറഞ്ഞത് 30 ദിവസം കഴിഞ്ഞ് സാരഥിയിൽ ഡ്രൈവിംഗ് ലൈസൻസിന് അപേക്ഷിക്കാം. നിർദ്ദേശപ്രകാരം ടെസ്റ്റ് ബുക്ക് ചെയ്യുക. ലേണേഴ്സിന്റെ കാലാവധിക്കുള്ളിൽ ആവശ്യപ്പെട്ട രേഖകളും ശരിയായ വിഭാഗത്തിലെ വാഹനവുമായി എത്തുക. ഫലം തീരുമാനിക്കുന്നത് ലൈസൻസിംഗ് അതോറിറ്റിയാണ്.",
                 )}
               </p>
             </section>
@@ -434,7 +410,7 @@ export default async function Page(p: Props) {
                 </p>
                 {b.address}
                 <p>
-                  {b.phone} {b.hours}
+                  {b.phone && <a className="reference-link" href={callHref}>{b.phone}</a>} {b.hours}
                 </p>
                 <div className="actions">
                   {call}
@@ -494,14 +470,14 @@ export default async function Page(p: Props) {
                 ),
             )}
           </div>
+          {b.phone && <div className="actions footer-contact">{call}{chat}<a href={callHref}>{b.phone}</a></div>}
           <small>{desc[4][m]}</small>
         </div>
       </footer>
-      <div className="float">{chat}</div>
-      <div className="dock">
-        {call || action(7, t("Practice", "പരിശീലനം"), "link")}
-        {chat || action(5, ask)}
-      </div>
+      {b.phone && b.whatsapp && <div className="dock" aria-label={t("Contact options", "ബന്ധപ്പെടാനുള്ള മാർഗങ്ങൾ")}>
+        {call}
+        {chat}
+      </div>}
     </>
   );
 }

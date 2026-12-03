@@ -1,7 +1,10 @@
+// Set only after confirming the school's official WhatsApp and call number.
+const rawContact = (process.env.NEXT_PUBLIC_QASWA_CONTACT_NUMBER || "").replace(/[\s()+-]/g, "");
+const contactDigits = /^91[6-9][0-9]{9}$/.test(rawContact) ? rawContact : "";
 export const b = {
   name: "QASWA DRIVING SCHOOL",
-  phone: "",
-  whatsapp: "",
+  phone: contactDigits ? "+" + contactDigits : "",
+  whatsapp: contactDigits,
   locality: "",
   address: "",
   hours: "",
@@ -50,8 +53,11 @@ export const live = !!(
   b.phone
 );
 export const hello = [
-  "Hello QASWA DRIVING SCHOOL, I would like to know about admissions, classes and fees.",
-  "ഹലോ, ഡ്രൈവിംഗ് ക്ലാസിൽ ചേരാൻ താൽപര്യമുണ്ട്. ഫീസും അഡ്മിഷൻ വിവരങ്ങളും അറിയാമോ?",
+  "Hello QASWA Driving School, I would like to know more about your driving courses and admission details. Please share more information.",
+  "നമസ്കാരം, QASWA ഡ്രൈവിംഗ് സ്കൂളിലെ ഡ്രൈവിംഗ് ക്ലാസുകളെയും അഡ്മിഷനെയും കുറിച്ച് കൂടുതൽ വിവരങ്ങൾ അറിയാൻ താൽപര്യമുണ്ട്. ദയവായി വിവരങ്ങൾ അറിയിക്കാമോ?",
 ];
 export const wa = (message: string) =>
-  "https://wa.me/" + b.whatsapp + "?text=" + encodeURIComponent(message);
+  b.whatsapp ? "https://wa.me/" + b.whatsapp + "?text=" + encodeURIComponent(message) : "#contact";
+export const callHref = b.phone ? "tel:" + b.phone : "#contact";
+export const courseMessage = (j: number, m: number) =>
+  hello[m] + "\n" + (m ? "താൽപര്യമുള്ള ക്ലാസ്: " : "Course of interest: ") + titles[j][m];

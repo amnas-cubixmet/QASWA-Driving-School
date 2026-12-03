@@ -33,7 +33,6 @@ nav,
 .tag,
 .link,
 .crumb,
-.fee,
 .signs {
   display: flex;
   align-items: center;
@@ -225,7 +224,6 @@ h3 {
   letter-spacing: -0.03em;
 }
 li,
-.fee,
 .review,
 details {
   border-bottom: 1px solid var(--line);
@@ -294,7 +292,6 @@ footer .actions {
   color: var(--y);
   font-size: 14px;
 }
-.fee,
 .signs {
   justify-content: space-between;
 }
@@ -341,11 +338,6 @@ footer .actions {
   height: 64%;
   width: 64%;
   transform: translateY(-12%);
-}
-.float {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
 }
 .chat {
   background: #146748;
@@ -450,8 +442,7 @@ html {
   .logo {
     width: clamp(118px, 36vw, 158px);
   }
-  header .btn,
-  .float {
+  header .btn {
     display: none;
   }
   .language {
@@ -523,9 +514,8 @@ html {
     flex: auto;
     padding: 10px 6px;
   }
-  footer {
-    padding-bottom: calc(110px + env(safe-area-inset-bottom));
-  }
+  body:has(.dock) { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+  .dock a { flex: 1 1 0; min-width: 0; min-height: 48px; }
   .banner {
     padding: 30px 0;
   }
@@ -621,3 +611,9 @@ html {
 @media(max-width:1390px){header:not(.lp-header)>.wrap>nav{display:none}.mobile{display:block}.mobile button{padding:10px}.language{margin-left:auto}.mobile nav{position:absolute;left:0;top:100%;background:white;width:100%;padding:12px 6%;display:grid;gap:0;max-height:65dvh;overflow:auto;box-shadow:0 20px 40px #101d3220}}
 @media(max-width:760px){.lp-header-inner{min-height:64px}.lp-width{width:92%}.lp-nav{gap:6px}.lp-nav a{font-size:12px;padding:8px 10px}.lp-controls,.lp-services{grid-template-columns:1fr;gap:10px}.lp-sign-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lp-card{padding:14px}.lp-sign h2{font-size:16px}.lp-sign p{font-size:13px}.lp-primary,.lp-secondary{font-size:13px;padding:10px 12px}.lp-intro{padding-top:20px}}
 @media(max-width:360px){.lp-sign-grid{grid-template-columns:1fr}.lp-header-actions{font-size:12px;gap:8px}.lp-language{padding:8px}.lp-option .lp-art{width:64px}.lp-option{padding:10px}.lp-option.selected{padding:9px}}
+
+.header-contact { display: flex; gap: 8px; align-items: center; }
+.header-contact .btn { white-space: nowrap; padding-inline: 12px; }
+.footer-contact { margin-block: 14px; flex-wrap: wrap; }
+@media (min-width: 761px) and (max-width: 1450px) { .header-contact .btn { font-size: 13px; padding-inline: 8px; } header > .wrap > nav { gap: 12px; } }
+@media (max-width: 760px) { .header-contact { display: none; } .dock { left: 0; right: 0; } }

@@ -8,8 +8,8 @@ export const descriptions = [
     "ഖസ്‌വ ഡ്രൈവിംഗ് സ്കൂൾ വാഹന പരിശീലന സ്ഥാപനമാണ്. ക്ലാസിന് തയ്യാറെടുക്കാനും റോഡ് സുരക്ഷയെക്കുറിച്ച് പഠിക്കാനും ഇവിടെ മലയാളത്തിലും ഇംഗ്ലീഷിലും വിവരങ്ങളുണ്ട്.",
   ],
   [
-    "Discuss the vehicle you want to learn, your experience and when you can practise. Check availability and get a fee breakdown before joining.",
-    "പഠിക്കാൻ ആഗ്രഹിക്കുന്ന വാഹനം, മുൻപരിചയം, സൗകര്യമുള്ള സമയം എന്നിവ പറയുക. ചേരുന്നതിന് മുമ്പ് ക്ലാസ് ലഭ്യതയും ഫീസിന്റെ വിശദാംശങ്ങളും ചോദിച്ചറിയുക.",
+    "Discuss the vehicle you want to learn, your experience and when you can practise. Confirm class availability and admission requirements before joining.",
+    "പഠിക്കാൻ ആഗ്രഹിക്കുന്ന വാഹനം, മുൻപരിചയം, സൗകര്യമുള്ള സമയം എന്നിവ പറയുക. ചേരുന്നതിന് മുമ്പ് ക്ലാസ് ലഭ്യതയും അഡ്മിഷൻ വിവരങ്ങളും ചോദിച്ചറിയുക.",
   ],
   [
     "Applying for your first private car or geared motorcycle licence in Kerala? Start with a learner’s licence.",
@@ -20,8 +20,8 @@ export const descriptions = [
     "ഡ്രൈവിംഗ് പഠനത്തെ ആസ്പദമാക്കി AI ഉപയോഗിച്ച് തയ്യാറാക്കിയ ചിത്രങ്ങളാണിവ. സ്കൂളിലെ ജീവനക്കാരോ വാഹനങ്ങളോ പരിസരമോ അല്ല.",
   ],
   [
-    "Ask about admission, lesson times and training fees. An enquiry does not reserve a class.",
-    "അഡ്മിഷൻ, ക്ലാസ് സമയം, പരിശീലന ഫീസ് എന്നിവ ചോദിച്ചറിയാം. സന്ദേശം അയച്ചതുകൊണ്ട് മാത്രം ക്ലാസ് ഉറപ്പാകില്ല.",
+    "Ask about admission, lesson times and training options. An enquiry does not reserve a class.",
+    "അഡ്മിഷൻ, ക്ലാസ് സമയം, പരിശീലന രീതികൾ എന്നിവ ചോദിച്ചറിയാം. സന്ദേശം അയച്ചതുകൊണ്ട് മാത്രം ക്ലാസ് ഉറപ്പാകില്ല.",
   ],
   [
     "Plan your practical test for the vehicle class on your learner’s licence.",
@@ -58,15 +58,15 @@ export const faq = [
       "ക്ലാസ് എപ്പോഴാണ്? എത്ര ദിവസം വേണം?",
     ],
     [
-      "Ask for the number of sessions, minutes behind the wheel and available days. Confirm the timetable before paying.",
-      "ക്ലാസുകളുടെ എണ്ണം, ദിവസങ്ങൾ, ഓരോ ക്ലാസിലും വാഹനം ഓടിക്കാൻ കിട്ടുന്ന സമയം എന്നിവ പണം നൽകും മുമ്പ് ഉറപ്പാക്കുക.",
+      "Ask for the number of sessions, minutes behind the wheel and available days. Confirm the timetable before joining.",
+      "ക്ലാസുകളുടെ എണ്ണം, ദിവസങ്ങൾ, ഓരോ ക്ലാസിലും വാഹനം ഓടിക്കാൻ കിട്ടുന്ന സമയം എന്നിവ ചേരുന്നതിന് മുമ്പ് ഉറപ്പാക്കുക.",
     ],
   ],
   [
-    ["How much does training cost?", "പരിശീലന ഫീസ് എത്രയാണ്?"],
+    ["Can I discuss my training preferences?", "പരിശീലന ആവശ്യങ്ങൾ അറിയിക്കാമോ?"],
     [
-      "Request a written quote separating tuition, vehicle use on test day and government charges.",
-      "പരിശീലനം, ടെസ്റ്റ് ദിവസത്തെ വാഹന ഉപയോഗം, സർക്കാർ ഫീസ് എന്നിവ വേർതിരിച്ചുള്ള നിരക്ക് എഴുതി ചോദിക്കുക.",
+      "Discuss your preferred vehicle, experience level and training schedule with the school.",
+      "വാഹനം, മുൻപരിചയം, സൗകര്യമുള്ള പരിശീലന സമയം എന്നിവ സ്കൂളുമായി ചർച്ച ചെയ്യാം.",
     ],
   ],
   [
@@ -86,8 +86,8 @@ export const faq = [
   [
     ["How do I get a learner’s licence?", "ലേണേഴ്സ് ലൈസൻസ് എങ്ങനെ എടുക്കാം?"],
     [
-      "Select Kerala on Sarathi and apply for a new learner’s licence. Choose your class, complete the document and payment steps, then follow the instructions for verification and the learner test. Study signs and traffic rules beforehand.",
-      "സാരഥിയിൽ കേരളം തിരഞ്ഞെടുത്ത് പുതിയ ലേണേഴ്സ് ലൈസൻസിന് അപേക്ഷിക്കുക. വാഹന വിഭാഗം തിരഞ്ഞെടുത്ത് രേഖകളും ഫീസും സമർപ്പിക്കുക. പരിശോധനയ്ക്കും പരീക്ഷയ്ക്കുമുള്ള നിർദ്ദേശങ്ങൾ പാലിക്കുക. ചിഹ്നങ്ങളും നിയമങ്ങളും മുൻകൂട്ടി പഠിക്കുക.",
+      "Select Kerala on Sarathi and apply for a new learner’s licence. Choose your class, complete the application steps, then follow the instructions for verification and the learner test. Study signs and traffic rules beforehand.",
+      "സാരഥിയിൽ കേരളം തിരഞ്ഞെടുത്ത് പുതിയ ലേണേഴ്സ് ലൈസൻസിന് അപേക്ഷിക്കുക. വാഹന വിഭാഗം തിരഞ്ഞെടുത്ത് ആവശ്യമായ രേഖകൾ സമർപ്പിച്ച് അപേക്ഷ പൂർത്തിയാക്കുക. പരിശോധനയ്ക്കും പരീക്ഷയ്ക്കുമുള്ള നിർദ്ദേശങ്ങൾ പാലിക്കുക. ചിഹ്നങ്ങളും നിയമങ്ങളും മുൻകൂട്ടി പഠിക്കുക.",
     ],
   ],
   [
@@ -113,7 +113,6 @@ export const sources = [
     "https://mvd.kerala.gov.in/sites/default/files/Downloads/MV%20RULES.pdf",
   ],
   ["Form 2", "https://mparivahan.parivahan.gov.in/docs/Form-2.pdf"],
-  ["Parivahan · Fees", "https://staging.parivahan.gov.in/en/print/pdf/node/12"],
   [
     "Traffic signs",
     "https://traffic.delhipolice.gov.in/en/learn-road-signages-and-markings-0",

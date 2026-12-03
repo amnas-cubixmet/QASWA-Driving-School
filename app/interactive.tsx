@@ -76,8 +76,7 @@ export function Form({ m }: { m: number }) {
       onSubmit={(e) => {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
-        set(
-          [
+        const message = [
             hello[m],
             ...labels.map((s, i) =>
               data.get(String(i))
@@ -86,8 +85,9 @@ export function Form({ m }: { m: number }) {
             ),
           ]
             .filter(Boolean)
-            .join("\n"),
-        );
+            .join("\n");
+        set(message);
+        if (b.whatsapp) window.location.assign(wa(message));
       }}
     >
       {labels.map((s, i) => (
@@ -135,8 +135,9 @@ export function Form({ m }: { m: number }) {
           {titles[8][m]}
         </a>
       </p>
+      {b.whatsapp && <p>{m ? "തുടർന്നാൽ വിവരങ്ങൾ WhatsApp-ലേക്ക് കൈമാറും. അവിടെ നിന്ന് അയയ്ക്കുക." : "Continuing opens WhatsApp with your details. Press Send there to submit your enquiry."}</p>}
       <button className="btn">
-        {m ? "സന്ദേശം തയ്യാറാക്കാം" : "Prepare enquiry"}
+        {b.whatsapp ? (m ? "വാട്സ്ആപ്പിൽ അയയ്ക്കാം" : "Continue to WhatsApp") : (m ? "സന്ദേശം തയ്യാറാക്കാം" : "Prepare enquiry")}
       </button>
       <div aria-live="polite">
         {draft && (
