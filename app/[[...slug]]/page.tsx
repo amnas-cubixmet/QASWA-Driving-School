@@ -1,8 +1,6 @@
 import Image from "next/image";
 import { notFound, redirect } from "next/navigation";
 import {
-  ArrowRight,
-  ArrowUpRight,
   MapPin,
   Languages,
   BookOpen,
@@ -80,7 +78,6 @@ export default async function Page(p: Props) {
   const action = (j: number, s = name(j), cls = "btn") => (
     <a className={cls} href={u(j)}>
       {s}
-      <ArrowRight size={19} />
     </a>
   );
   const ask = t("Enquire now", "ചോദിച്ചറിയാം"),
@@ -145,7 +142,6 @@ export default async function Page(p: Props) {
                 }
               </small>
             </div>
-            <ArrowUpRight size={19} />
           </a>
         );
       })}
@@ -240,17 +236,17 @@ export default async function Page(p: Props) {
                   <h1>
                     {m ? (
                       <>
-                        ആത്മവിശ്വാസത്തോടെ പഠിക്കാം.
+                        ആത്മവിശ്വാസത്തോടെ പഠിക്കാം
                         <br />
-                        <em>സുരക്ഷിതമായി ഡ്രൈവ് ചെയ്യാം.</em>
+                        <em>സുരക്ഷിതമായി ഡ്രൈവ് ചെയ്യാം</em>
                       </>
                     ) : (
                       <>
                         Learn with
                         <br />
-                        confidence.
+                        confidence
                         <br />
-                        <em>Drive safely.</em>
+                        <em>Drive safely</em>
                       </>
                     )}
                   </h1>
@@ -409,8 +405,8 @@ export default async function Page(p: Props) {
                 <h3>{t("Official references", "ഔദ്യോഗിക വിവരങ്ങൾ")}</h3>
                 <div className="actions">
                   {sources.map(([s, url]) => (
-                    <a key={s} className="underline" href={url}>
-                      {s} ↗
+                    <a key={s} className="reference-link" href={url}>
+                      {s}
                     </a>
                   ))}
                 </div>
@@ -457,7 +453,7 @@ export default async function Page(p: Props) {
                   {chat}
                   {b.profile && (
                     <a className="link" href={b.profile}>
-                      {t("Reviews on Google", "ഗൂഗിൾ അവലോകനങ്ങൾ")} ↗
+                      {t("Reviews on Google", "ഗൂഗിൾ അവലോകനങ്ങൾ")}
                     </a>
                   )}
                 </div>
@@ -470,7 +466,7 @@ export default async function Page(p: Props) {
                         b.coordinates
                       }
                     >
-                      {t("Get directions", "വഴി കാണുക")} ↗
+                      {t("Get directions", "വഴി കാണുക")}
                     </a>
                     <iframe
                       title={b.name}
