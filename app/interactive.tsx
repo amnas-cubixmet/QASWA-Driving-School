@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { hello, wa, b, titles, enabled } from "./business";
 export function Mobile({
   children,
@@ -81,7 +81,7 @@ export function Form({ m }: { m: number }) {
             hello[m],
             ...labels.map((s, i) =>
               data.get(String(i))
-                ? s + " — " + String(data.get(String(i))).trim()
+                ? s + ": " + String(data.get(String(i))).trim()
                 : "",
             ),
           ]
@@ -131,12 +131,12 @@ export function Form({ m }: { m: number }) {
         {m
           ? "രേഖകളോ തിരിച്ചറിയൽ നമ്പറുകളോ ചേർക്കരുത്."
           : "Leave out documents and ID numbers."}{" "}
-        <a href="#privacy-policy" className="underline">
+        <a href="#privacy-policy" className="reference-link">
           {titles[8][m]}
         </a>
       </p>
       <button className="btn">
-        {m ? "സന്ദേശം തയ്യാറാക്കാം" : "Prepare enquiry"} <ArrowRight />
+        {m ? "സന്ദേശം തയ്യാറാക്കാം" : "Prepare enquiry"}
       </button>
       <div aria-live="polite">
         {draft && (
@@ -156,7 +156,7 @@ export function Form({ m }: { m: number }) {
                     : "Continuing shares this draft with WhatsApp. Press Send there."}
                 </p>
                 <a className="btn" href={wa(draft)}>
-                  WhatsApp ↗
+                  WhatsApp
                 </a>
               </>
             ) : (
@@ -278,7 +278,7 @@ export function Quiz({ m }: { m: number }) {
       ) : (
         <>
           <h3>
-            {m ? "ഫലം" : "Your score"} ·{" "}
+            {m ? "ഫലം" : "Your score"}{" "}
             {answers.filter((v, i) => v === key[i]).length} / 5
           </h3>
           {questions.map((row, i) => (
@@ -287,7 +287,7 @@ export function Quiz({ m }: { m: number }) {
               <p>
                 {answers[i] === key[i] ? "✓" : "×"} {row[m][answers[i]]}
               </p>
-              <b>{row[m][key[i]]}</b> — {row[m][4]}
+              <b>{row[m][key[i]]}</b> {row[m][4]}
             </div>
           ))}
           <button className="btn" onClick={() => set([])}>
