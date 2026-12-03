@@ -42,3 +42,51 @@ jobs:
             assert.ok(!html.includes('href="https://wa.me/'));
           }
           JS
+      - name: Check portal routes and server grading
+        run: |
+          npm start -- --port 3006 > /tmp/qaswa-portal.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3006/signs-practice >/dev/null; then break; fi
+            sleep 1
+          done
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const base='http://127.0.0.1:3006';
+          for (const prefix of ['', '/ml']) {
+            for (const suffix of ['', '/road-signs','/practice-test']) {
+              const path=prefix+'/signs-practice'+suffix;
+              const response=await fetch(base+path);
+              assert.equal(response.status,200,path);
+              const html=await response.text();
+              assert.match(html,/class="learning-portal"/);
+              assert.ok(html.includes('https://qaswa-driving-school.vercel.app'+path));
+              assert.match(html,/hreflang|hrefLang/);
+              assert.ok(!html.includes('id="gallery"'));
+              assert.ok(!html.includes('id="contact"'));
+              if(!suffix){
+                assert.match(html,/102 (?:illustrations|ചിത്രങ്ങൾ)/);
+                assert.match(html,/508 (?:practice questions|പരിശീലന ചോദ്യങ്ങൾ)/);
+              } else if(suffix==='/road-signs') {
+                assert.equal((html.match(/class="lp-card lp-sign"/g)||[]).length,102);
+              } else {
+                assert.match(html,/30 ചോദ്യങ്ങൾ|30 questions/);
+              }
+            }
+            const old=await fetch(base+prefix+'/road-signs',{redirect:'manual'});
+            assert.ok([301,302,307,308].includes(old.status));
+            assert.equal(old.headers.get('location'),prefix+'/signs-practice/road-signs');
+          }
+          const sitemap=await (await fetch(base+'/sitemap.xml')).text();
+          for(const prefix of ['', '/ml'])for(const suffix of ['', '/road-signs','/practice-test'])assert.ok(sitemap.includes('https://qaswa-driving-school.vercel.app'+prefix+'/signs-practice'+suffix));
+          const grade=async items=>fetch(base+'/api/practice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items})});
+          const blank=await grade([{id:'stop-meaning',answer:null}]);
+          assert.equal(blank.status,200);
+          const result=await blank.json();
+          assert.equal(result.score,0);
+          assert.equal(result.total,1);
+          assert.equal(result.results[0].explanation.length,2);
+          const answer=await grade([{id:'stop-meaning',answer:result.results[0].correct}]);
+          assert.equal((await answer.json()).score,1);
+          for(const items of [[{id:'invalid',answer:0}],[{id:'stop-meaning',answer:9}],[{id:'stop-meaning',answer:0},{id:'stop-meaning',answer:1}]])assert.equal((await grade(items)).status,400);
+          console.log('Six bilingual portal routes, 102 cards, 508 questions, sitemap, legacy redirects and grading validated.');
+          JS
