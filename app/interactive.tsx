@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { hello, wa, b, titles, path, enabled } from "./business";
+import { hello, wa, b, titles, enabled } from "./business";
 export function Mobile({
   children,
   m,
@@ -36,6 +36,9 @@ export function Mobile({
   return (
     <div
       className="mobile"
+      onClick={(e) => {
+        if (e.target instanceof Element && e.target.closest("a[href^='#']")) set(false);
+      }}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
           set(false);
@@ -128,7 +131,7 @@ export function Form({ m }: { m: number }) {
         {m
           ? "രേഖകളോ തിരിച്ചറിയൽ നമ്പറുകളോ ചേർക്കരുത്."
           : "Leave out documents and ID numbers."}{" "}
-        <a href={path(8, m)} className="underline">
+        <a href="#privacy-policy" className="underline">
           {titles[8][m]}
         </a>
       </p>
