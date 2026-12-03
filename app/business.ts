@@ -41,7 +41,7 @@ export const enabled = (i: number) =>
 export const path = (i: number, m: number) =>
   "/" + [m ? "ml" : "", routes[i]].filter(Boolean).join("/");
 export const base =
-  process.env.SITE_URL?.replace(/\/$/, "") || "http://localhost:3000";
+  process.env.SITE_URL?.replace(/\/$/, "") || "https://qaswa-driving-school.vercel.app";
 export const live = !!(
   process.env.APPROVED === "true" &&
   base.startsWith("https://") &&
