@@ -34,11 +34,12 @@ jobs:
           import { readFileSync } from 'node:fs';
           for (const lang of ['en','ml']) {
             const html = readFileSync('/tmp/qaswa-' + lang + '.html', 'utf8');
-            assert.match(html, /noindex/);
+            assert.match(html, /name="robots" content="index, follow"/);
             for (const id of ['home','about','courses','learner-license','road-signs','gallery','contact','privacy-policy']) {
               assert.ok(html.includes('id="' + id + '"'), lang + ': missing ' + id);
             }
-            assert.ok(!html.includes('href="tel:'));
+            assert.ok(html.includes('href="tel:+919744718293"'));
+              assert.ok(html.includes('href="tel:+918157969270"'));
             assert.ok(!html.includes('href="https://wa.me/'));
           }
           JS

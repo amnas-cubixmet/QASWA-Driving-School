@@ -61,7 +61,7 @@ export async function generateMetadata(p: Props) {
     robots: { index: live, follow: live },
     alternates: {
       canonical: url,
-      languages: { "en-IN": portal ? portalPath(portal,0) : path(0, 0), "ml-IN": portal ? portalPath(portal,1) : path(0, 1) },
+      languages: { "en-IN": portal ? portalPath(portal,0) : path(0, 0), "ml-IN": portal ? portalPath(portal,1) : path(0, 1), "x-default": portal ? portalPath(portal,0) : path(0,0) },
     },
     icons: "/favicon.ico",
     openGraph: {
@@ -83,7 +83,7 @@ export default async function Page(p: Props) {
     u = (j:number) => j === 7 ? portalPath("signs-practice",m) : anchor(j),
     name = (j: number) => titles[j][m];
   const action = (j: number, s = name(j), cls = "btn") => (
-    <a className={cls} href={j === 5 && b.whatsapp ? wa(hello[m]) : u(j)}>
+    <a className={cls} href={j === 5 ? (b.whatsapp ? wa(hello[m]) : callHref) : u(j)}>
       {s}
     </a>
   );
@@ -159,11 +159,11 @@ export default async function Page(p: Props) {
     "@type": "LocalBusiness",
     "@id": base + "/#school",
     name: b.name,
-    address: { "@type":"PostalAddress", streetAddress:b.street, addressLocality:b.locality, addressRegion:"Kerala", postalCode:"678582", addressCountry:"IN" },
+    address: { "@type":"PostalAddress", streetAddress:b.street, addressLocality:"Mannarkkad", addressRegion:"Kerala", postalCode:"678582", addressCountry:"IN" },
     contactPoint: {"@type":"ContactPoint", telephone:b.secondary, contactType:"customer enquiries"},
     sameAs: [b.instagram],
-    geo: {"@type":"GeoCoordinates", latitude:Number(b.coordinates.split(",")[0]), longitude:Number(b.coordinates.split(",")[1])},
-    hasMap: "https://www.google.com/maps/search/?api=1&query="+b.coordinates,
+    ...(b.coordinates ? {geo: {"@type":"GeoCoordinates", latitude:Number(b.coordinates.split(",")[0]), longitude:Number(b.coordinates.split(",")[1])}} : {}),
+    ...(b.profile ? {hasMap: b.profile} : {}),
     image: ["signboard","classroom","reception","demonstration"].map(id => base + "/" + id + ".webp"),
     telephone: b.phone,
     url: base,
@@ -398,7 +398,7 @@ export default async function Page(p: Props) {
               <h2>{t("Common questions", "പതിവ് ചോദ്യങ്ങൾ")}</h2>
               {[
                 [["Where is QASWA in Mannarkkad?", "മണ്ണാർക്കാട് QASWA എവിടെയാണ്?"],[b.address,b.addressMl]],
-                [["How can I check class times and admission documents?", "ക്ലാസ് സമയവും അഡ്മിഷന് വേണ്ട രേഖകളും എങ്ങനെ അറിയാം?"],["Call 97447 18293 or 81579 69270. For WhatsApp enquiries use 97447 18293. Confirm the current requirements before visiting.","97447 18293 അല്ലെങ്കിൽ 81579 69270 എന്ന നമ്പറിൽ വിളിക്കാം. വാട്സ്ആപ്പിൽ 97447 18293 എന്ന നമ്പറിൽ ചോദിക്കാം. വരുന്നതിന് മുമ്പ് വിവരങ്ങൾ ഉറപ്പാക്കുക."]],
+                [["How can I check class times and admission documents?", "ക്ലാസ് സമയവും അഡ്മിഷന് വേണ്ട രേഖകളും എങ്ങനെ അറിയാം?"],["Call 97447 18293 or 81579 69270. Confirm the current requirements before visiting.","97447 18293 അല്ലെങ്കിൽ 81579 69270 എന്ന നമ്പറിൽ വിളിക്കാം. വരുന്നതിന് മുമ്പ് വിവരങ്ങൾ ഉറപ്പാക്കുക."]],
                 ...faq
               ].map(([q, a]) => (
                 <details key={q[0]}>
@@ -423,7 +423,7 @@ export default async function Page(p: Props) {
                 <p>{t("Call before visiting to confirm office hours and the entrance.","വരുന്നതിന് മുമ്പ് ഓഫീസ് സമയവും പ്രവേശനവഴിയും വിളിച്ച് ഉറപ്പാക്കാം.")}</p>
                 <div className="actions">
                   <a className="reference-link" href={b.instagram}>Instagram</a>
-                  {!b.coordinates && <a className="reference-link" href="https://www.google.com/maps/dir/?api=1&destination=Paint%20House%2C%20Nadamalika%20Road%2C%20Mannarkkad%2C%20Kerala%20678582">{t("Get directions to Paint House (landmark)","പെയിന്റ് ഹൗസിലേക്കുള്ള വഴി")}</a>}
+                  {!b.coordinates && <a className="reference-link" href={b.landmarkMap}>{t("Get directions to Paint House (landmark)","പെയിന്റ് ഹൗസിലേക്കുള്ള വഴി")}</a>}
                 </div>
                 <p>
                   {b.phone && <a className="reference-link" href={callHref}>+91 97447 18293</a>}<br/><a className="reference-link" href={"tel:"+b.secondary}>+91 81579 69270</a> {b.hours}
@@ -491,7 +491,7 @@ export default async function Page(p: Props) {
           <small>{desc[4][m]}</small>
         </div>
       </footer>
-      {b.phone && b.whatsapp && <div className="dock" aria-label={t("Contact options", "ബന്ധപ്പെടാനുള്ള മാർഗങ്ങൾ")}>
+      {b.phone && <div className="dock" aria-label={t("Contact options", "ബന്ധപ്പെടാനുള്ള മാർഗങ്ങൾ")}>
         {call}
         {chat}
       </div>}
