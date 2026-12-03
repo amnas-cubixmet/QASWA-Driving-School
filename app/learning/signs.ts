@@ -1,7 +1,8 @@
 export type Pair = [string,string];
 export const categories: Record<string,Pair> = {mandatory:["Mandatory","നിർബന്ധിത ചിഹ്നങ്ങൾ"],prohibitory:["Prohibitory","നിരോധന ചിഹ്നങ്ങൾ"],direction:["Compulsory direction","നിർബന്ധിത ദിശ"],caution:["Cautionary","മുന്നറിയിപ്പ് ചിഹ്നങ്ങൾ"],information:["Informatory","വിവര ചിഹ്നങ്ങൾ"],signals:["Traffic lights","ട്രാഫിക് സിഗ്നലുകൾ"],police:["Police signals","പോലീസ് സിഗ്നലുകൾ"],driver:["Driver hand signals","ഡ്രൈവറുടെ കൈസിഗ്നലുകൾ"],markings:["Road markings","റോഡ് അടയാളങ്ങൾ"],railway:["Railway crossings","റെയിൽവേ ക്രോസിംഗുകൾ"],temporary:["Road works","റോഡ് പണി"],highway:["Highway guide signs","ദേശീയപാതയിലെ വഴിസൂചനകൾ"]};
 export const signSource = "https://traffic.delhipolice.gov.in/en/learn-road-signages-and-markings";
-export const rulesSource = "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_30_42_00009_198859_1517807326286&filename=g.s.r.634%28e%29_23.06.2017_rules_of_road_regulation_2017.pdf&type=notification";
+export const rulesSource = "https://keralapolice.gov.in/storage/orders/iaps/cir-15-2018.pdf";
+export const cmvrSource = "https://morth.nic.in/sites/default/files/CMVR-chapter2.pdf";
 export const actSource = "https://www.indiacode.nic.in/handle/123456789/1798";
 export const officialPractice = "https://sarathi.parivahan.gov.in/sarathiservice/stateSelection.do";
 export const formatSource = "https://www.newindianexpress.com/states/kerala/2025/Sep/13/kerala-motor-vehicles-department-to-introduce-revised-pattern-for-online-learners-licence-test-from-october-1";
