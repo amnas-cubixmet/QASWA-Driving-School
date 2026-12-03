@@ -1,11 +1,11 @@
 export const descriptions = [
   [
-    "Build your driving skills, learn the rules of the road and take the next step towards your licence.",
-    "ഡ്രൈവിംഗ് പഠിക്കാം, റോഡ് നിയമങ്ങൾ മനസ്സിലാക്കാം, ലൈസൻസിനായി തയ്യാറെടുക്കാം.",
+    "Learn about driving classes at QASWA Driving School in Mannarkkad, Palakkad. Build your driving skills, study road rules and prepare for your licence.",
+    "മണ്ണാർക്കാട്ടിലെ QASWA Driving School-ൽ ഡ്രൈവിംഗ് ക്ലാസുകളെക്കുറിച്ച് അറിയാം. റോഡ് നിയമങ്ങൾ പഠിക്കാം, സുരക്ഷിതമായി വാഹനം ഓടിക്കാൻ തയ്യാറെടുക്കാം.",
   ],
   [
-    "QASWA DRIVING SCHOOL is a driver training business. Start here to plan your first lessons and explore road safety in English or Malayalam.",
-    "QASWA ഡ്രൈവിംഗ് സ്കൂൾ വാഹന പരിശീലന സ്ഥാപനമാണ്. ക്ലാസിന് തയ്യാറെടുക്കാനും റോഡ് സുരക്ഷയെക്കുറിച്ച് പഠിക്കാനും ഇവിടെ മലയാളത്തിലും ഇംഗ്ലീഷിലും വിവരങ്ങളുണ്ട്.",
+    "QASWA Driving School is on the first floor of Toot Centre Building, above Paint House, Nadamalika Road, Mannarkkad. Contact the school about admissions and lesson times, and explore road safety in English or Malayalam.",
+    "മണ്ണാർക്കാട് നടമാളിക റോഡിൽ പെയിന്റ് ഹൗസിന് മുകളിലുള്ള ടൂട്ട് സെന്റർ ബിൽഡിംഗിന്റെ ഒന്നാം നിലയിലാണ് QASWA Driving School. ഡ്രൈവിംഗ് പരിശീലനം, അഡ്മിഷൻ, ക്ലാസ് സമയം എന്നിവയെക്കുറിച്ച് വിളിച്ച് അറിയാം. റോഡ് സുരക്ഷാ പഠന വിവരങ്ങൾ മലയാളത്തിലും ഇംഗ്ലീഷിലും ലഭ്യമാണ്.",
   ],
   [
     "Discuss the vehicle you want to learn, your experience and when you can practise. Confirm class availability and admission requirements before joining.",
