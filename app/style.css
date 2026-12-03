@@ -48,15 +48,9 @@ nav a {
   padding: 12px 0;
   position: relative;
 }
-nav a[aria-current]:after,
-nav a:hover:after {
-  content: "";
-  position: absolute;
-  bottom: 3px;
-  left: 0;
-  width: 24px;
-  height: 3px;
-  background: var(--y);
+nav a[aria-current],
+nav a:hover {
+  color: #073475;
 }
 .language {
   gap: 6px;
@@ -122,12 +116,6 @@ footer {
   font-size: 12px;
   font-weight: 800;
 }
-.tag:before {
-  content: "";
-  width: 34px;
-  height: 3px;
-  background: var(--y);
-}
 h1,
 h2,
 h3 {
@@ -188,9 +176,6 @@ footer small {
 }
 .quick a + a {
   border-left: 1px solid var(--line);
-}
-.quick a > svg:last-child {
-  margin-left: auto;
 }
 .quick strong {
   font-size: 18px;
@@ -513,9 +498,6 @@ html {
   .hero .btn {
     font-size: clamp(12px, 3.4vw, 15px);
   }
-  .hero .secondary svg {
-    display: none;
-  }
   .hero + .quick {
     margin-top: -25px;
   }
@@ -552,5 +534,7 @@ html {
 @media(max-width:760px){.hero h1:lang(ml){font-size:5.92vw}}
 .btn:not(.secondary,.chat){background:#ce1730;color:white}
 .btn:not(.secondary,.chat):hover{background:#b01129}
-nav a[aria-current]:after,nav a:hover:after,.tag:before{background:#ed3147}
 .tile{color:#0055a9}
+
+.reference-link { color: #073475; font-weight: 750; text-decoration: none; }
+.reference-link:hover { color: #ce1730; }
