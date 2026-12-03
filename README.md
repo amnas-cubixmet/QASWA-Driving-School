@@ -1,1 +1,12 @@
-# QASWA-Driving-School
+# QASWA DRIVING SCHOOL
+Next.js App Router with static pages, React, TypeScript, Tailwind, Lucide, GSAP and self-hosted variable fonts. Use Node 24 LTS and npm. From the extracted root run npm ci, npm run build, npm run check, npm run lint and npm start. For development run npm run dev.
+
+## Release checklist
+1. Read reports/Business.json and reports/Launch.md. Keep unknown fields empty. Update app/business.ts only with verified values. Use +91 followed by ten digits for phone, 91 followed by ten digits without + for WhatsApp, decimal latitude,longitude for coordinates and a verified HTTPS Maps share URL for profile. Confirm the entrance, postal address and opening hours. Enable car and bike independently only after confirming the service. Review copy, FAQ, privacy and descriptions in both languages.
+2. Review brand/supplied-avatar.png, the original circular screenshot crop. Its lettering and tagline were already clipped. Website variants pair the original raster emblem with editable replacement lettering and omit the tagline. The SVG is a hybrid, not a fully vector original. Use horizontal on light and reverse on dark. Colours include navy #101D32, blue #073475, red #CE1730 and light blue #83C7FF. All five training scenes are AI illustrations. Confirm Malayalam brand spelling and replace with the uncropped master when available.
+3. Import the project into a Next.js hosting service such as Vercel or run npm start behind HTTPS. Use the Node server for Next image optimization. Set SITE_URL to the canonical HTTPS origin and APPROVED=true only for approved production. See .env.example. Rebuild after every configuration change. Preview metadata defaults to noindex. This is not access control. Use private preview hosting before approval.
+4. Check real call, WhatsApp recipient, pin, profile, structured data, robots and sitemap on both languages. No messages are stored. WhatsApp opens with a draft and the student must send it. Never commit credentials. No repository, public deployment or Google edit was performed.
+
+## QA
+reports/build.txt and browser.txt cover the unconfigured preview. reports/test.py uses Python Playwright and CHROME_PATH against a production server on 127.0.0.1:3005. Run without SITE_URL. English homepage Lighthouse JSON is included for simulated mobile and desktop. Results are local, warm image cache, single runs. No field Core Web Vitals or real iOS testing. Browser checks cover viewport overflow and loaded images, not every possible text collision. External delivery and exact destinations require real business data.
+

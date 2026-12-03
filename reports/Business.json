@@ -1,0 +1,126 @@
+{
+  "checked": "2026-12-03",
+  "observation": "User confirms QASWA DRIVING SCHOOL. Google redirected to a same-name search with a +1 number. The screenshot identifies the brand but contains no contact details. Kerala, Mannarkkad and Palakkad searches did not reliably match the emblem and a specific branch. No profile changed.",
+  "fields": {
+    "brand": {
+      "value": "QASWA DRIVING SCHOOL",
+      "source": "User correction and IMG_8647.png",
+      "status": "User confirmed brand, registry and branch not independently verified"
+    },
+    "category": {
+      "value": "Driver training",
+      "source": "Client brief",
+      "status": "client supplied"
+    },
+    "targetMarket": {
+      "value": "Kerala, India",
+      "source": "Client brief",
+      "status": "client supplied"
+    },
+    "suppliedLink": {
+      "value": "https://share.google/SexxuLlSjpDdCeX6W",
+      "source": "Client brief",
+      "status": "Name matches, branch unresolved"
+    },
+    "officialName": {
+      "value": "QASWA DRIVING SCHOOL",
+      "source": "User correction and IMG_8647.png",
+      "status": "User confirmed brand, registry and branch not independently verified"
+    },
+    "address": {
+      "value": null,
+      "source": null,
+      "status": "unverified"
+    },
+    "locality": {
+      "value": null,
+      "source": null,
+      "status": "unverified"
+    },
+    "district": {
+      "value": null,
+      "source": null,
+      "status": "unverified"
+    },
+    "pin": {
+      "value": null,
+      "source": null,
+      "status": "unverified"
+    },
+    "latitude": {
+      "value": null,
+      "source": null,
+      "status": "unverified"
+    },
+    "longitude": {
+      "value": null,
+      "source": null,
+      "status": "unverified"
+    },
+    "phone": {
+      "value": null,
+      "source": null,
+      "status": "unverified"
+    },
+    "whatsapp": {
+      "value": null,
+      "source": null,
+      "status": "unverified"
+    },
+    "hours": {
+      "value": null,
+      "source": null,
+      "status": "unverified"
+    },
+    "rating": {
+      "value": null,
+      "source": null,
+      "status": "unverified"
+    },
+    "reviewCount": {
+      "value": null,
+      "source": null,
+      "status": "unverified"
+    },
+    "reviews": {
+      "value": null,
+      "source": null,
+      "status": "unverified"
+    },
+    "services": {
+      "value": null,
+      "source": null,
+      "status": "unverified"
+    },
+    "fees": {
+      "value": null,
+      "source": null,
+      "status": "unverified"
+    },
+    "description": {
+      "value": null,
+      "source": null,
+      "status": "unverified"
+    },
+    "photographs": {
+      "value": null,
+      "source": null,
+      "status": "unverified"
+    },
+    "logo": {
+      "value": "brand/supplied-avatar.png",
+      "source": "User correction and IMG_8647.png",
+      "status": "User confirmed brand, registry and branch not independently verified"
+    },
+    "website": {
+      "value": null,
+      "source": null,
+      "status": "unverified"
+    },
+    "socialLinks": {
+      "value": null,
+      "source": null,
+      "status": "unverified"
+    }
+  }
+}

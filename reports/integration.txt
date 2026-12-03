@@ -1,0 +1,3 @@
+Historical checks from the previous build. Contact logic unchanged. No real recipient verified.
+en passed synthetic contact URL, map source, course route and schema checks. No external requests or delivery.
+/ml passed synthetic contact URL, map source, course route and schema checks. No external requests or delivery.
