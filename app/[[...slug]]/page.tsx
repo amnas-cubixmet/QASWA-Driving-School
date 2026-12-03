@@ -21,34 +21,37 @@ import {
   live,
 } from "../business";
 import { descriptions as desc, faq, sources } from "../copy";
-import { Mobile, Form, Quiz } from "../interactive";
+import { Mobile, Form } from "../interactive";
+import LearningPortal, { portalRoutes, portalPath, portalCopy } from "../learning/portal";
 const sectionIds = ["home", "about", "courses", "learner-license", "gallery", "contact", "driving-test", "road-signs", "privacy-policy", "car-driving", "two-wheeler"];
 const anchor = (j: number) => "#" + sectionIds[j];
 type Props = { params: Promise<{ slug?: string[] }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return routes.flatMap((_, i) =>
+  return [...routes.flatMap((_, i) =>
     enabled(i)
       ? [0, 1].map((m) => ({ slug: path(i, m).split("/").filter(Boolean) }))
       : [],
-  );
+  ), ...portalRoutes.flatMap(route => [0,1].map(m=>({slug:portalPath(route,m).split("/").filter(Boolean)})))];
 }
 async function read(p: Props) {
   const parts = (await p.params).slug || [],
     m = Number(parts[0] === "ml"),
-    i = routes.indexOf(parts.slice(m).join("/"));
-  if (!enabled(i)) notFound();
-  return { i, m };
+    route = parts.slice(m).join("/"),
+    portal = portalRoutes.find(p=>p===route),
+    i = routes.indexOf(route);
+  if (!portal && !enabled(i)) notFound();
+  return { i, m, portal };
 }
 export async function generateMetadata(p: Props) {
-  const { m } = await read(p),
+  const { m, portal } = await read(p),
     title = [
-      m ? "ഡ്രൈവിംഗ് പരിശീലനം" : "Driver training",
+      portal ? portalCopy(portal,m).title : m ? "ഡ്രൈവിംഗ് പരിശീലനം" : "Driver training",
       b.name,
       b.locality || "Kerala",
     ].join(" | "),
-    description = desc[0][m],
-    url = path(0, m);
+    description = portal ? portalCopy(portal,m).description : desc[0][m],
+    url = portal ? portalPath(portal,m) : path(0, m);
   return {
     title,
     description,
@@ -56,7 +59,7 @@ export async function generateMetadata(p: Props) {
     robots: { index: live, follow: live },
     alternates: {
       canonical: url,
-      languages: { "en-IN": path(0, 0), "ml-IN": path(0, 1) },
+      languages: { "en-IN": portal ? portalPath(portal,0) : path(0, 0), "ml-IN": portal ? portalPath(portal,1) : path(0, 1) },
     },
     icons: "/favicon.ico",
     openGraph: {
@@ -70,10 +73,12 @@ export async function generateMetadata(p: Props) {
   };
 }
 export default async function Page(p: Props) {
-  const { i, m } = await read(p);
+  const { i, m, portal } = await read(p);
+  if (portal) return <LearningPortal route={portal} m={m}/>;
+  if (i === 7) redirect(portalPath("signs-practice/road-signs",m));
   if (i !== 0) redirect(path(0, m) + anchor(i));
   const t = (en: string, ml: string) => (m ? ml : en),
-    u = anchor,
+    u = (j:number) => j === 7 ? portalPath("signs-practice",m) : anchor(j),
     name = (j: number) => titles[j][m];
   const action = (j: number, s = name(j), cls = "btn") => (
     <a className={cls} href={u(j)}>
@@ -88,6 +93,7 @@ export default async function Page(p: Props) {
             {name(j)}
           </a>
         ))}
+        <a href={portalPath("signs-practice",m)}>{t("Signs & Practice","ചിഹ്നങ്ങളും പരിശീലനവും")}</a>
       </nav>
     );
   const alt = m
@@ -120,7 +126,7 @@ export default async function Page(p: Props) {
       {[3, 7, 6].map((j, k) => {
         const Icon = [BookOpen, ClipboardCheck, CarFront][k];
         return (
-          <a key={j} href={u(j)}>
+          <a key={j} href={j===7?portalPath("signs-practice/practice-test",m):u(j)}>
             <Icon className="tile" strokeWidth={1.6} />
             <div>
               <strong>
@@ -380,26 +386,8 @@ export default async function Page(p: Props) {
             </section>
             <section className="narrow" id="road-signs">
               <h2>{name(7)}</h2>
-              <div className="signs">
-                {(m
-                  ? ["നിർത്തുക", "പ്രവേശനമില്ല", "വഴി നൽകുക"]
-                  : ["Stop", "No entry", "Give way"]
-                ).map((s, k) => (
-                  <div key={s}>
-                    <div aria-hidden className={"sign sign" + k}>
-                      {!k && "STOP"}
-                    </div>
-                    <b>{s}</b>
-                  </div>
-                ))}
-              </div>
-              <p>
-                {t(
-                  "Stop before the stop line. Give pedestrians time to cross at zebra markings. Slow down near junctions and check for people hidden behind parked vehicles.",
-                  "സ്റ്റോപ്പ് വരയ്ക്ക് മുമ്പ് നിർത്തുക. സീബ്രാ ക്രോസിങ്ങിൽ കാൽനടയാത്രക്കാർക്ക് കടക്കാൻ സമയം നൽകുക. കവലയിൽ വേഗം കുറയ്ക്കുക. നിർത്തിയിട്ട വാഹനങ്ങൾക്ക് പിന്നിൽ ആളുകളുണ്ടാകാം.",
-                )}
-              </p>
-              <Quiz m={m} />
+              <p>{t("Explore our dedicated bilingual road-sign library and learner’s practice tests.","റോഡ് ചിഹ്നങ്ങളുടെ ശേഖരവും ലേണേഴ്സ് പരീക്ഷാ പരിശീലനവും മലയാളത്തിലും ഇംഗ്ലീഷിലും ഉപയോഗിക്കാം.")}</p>
+              <div className="actions"><a className="btn" href={portalPath("signs-practice/road-signs",m)}>{t("Learn road signs","റോഡ് ചിഹ്നങ്ങൾ പഠിക്കുക")}</a><a className="btn secondary" href={portalPath("signs-practice/practice-test",m)}>{t("Practice test","പരിശീലന പരീക്ഷ")}</a></div>
             </section>
               <section className="narrow">
                 <h3>{t("Official references", "ഔദ്യോഗിക വിവരങ്ങൾ")}</h3>
