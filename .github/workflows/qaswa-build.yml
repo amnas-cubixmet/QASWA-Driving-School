@@ -57,7 +57,7 @@ jobs:
               const path=prefix+'/signs-practice'+suffix;
               const response=await fetch(base+path);
               assert.equal(response.status,200,path);
-              const html=await response.text();
+              const html=(await response.text()).replaceAll("<!-- -->","");
               assert.match(html,/class="learning-portal"/);
               assert.ok(html.includes('https://qaswa-driving-school.vercel.app'+path));
               assert.match(html,/hreflang|hrefLang/);
