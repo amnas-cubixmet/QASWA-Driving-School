@@ -58,6 +58,7 @@ export async function generateMetadata(p: Props) {
     title,
     description,
     metadataBase: new URL(base),
+    verification: { google: "44tuOvjuANKf0DeDJp5wiPA8YKDbKvFEhhlZTSG_O2w" },
     robots: { index: live, follow: live },
     alternates: {
       canonical: url,
@@ -162,6 +163,7 @@ export default async function Page(p: Props) {
     address: { "@type":"PostalAddress", streetAddress:b.street, addressLocality:b.locality, addressRegion:"Kerala", postalCode:"678582", addressCountry:"IN" },
     contactPoint: {"@type":"ContactPoint", telephone:b.secondary, contactType:"customer enquiries"},
     sameAs: [b.instagram],
+    openingHours: "Mo-Su 09:00-18:00",
     geo: {"@type":"GeoCoordinates", latitude:Number(b.coordinates.split(",")[0]), longitude:Number(b.coordinates.split(",")[1])},
     hasMap: "https://www.google.com/maps/search/?api=1&query="+b.coordinates,
     image: ["signboard","classroom","reception","demonstration"].map(id => base + "/" + id + ".webp"),
@@ -420,7 +422,7 @@ export default async function Page(p: Props) {
                       )}
                 </p>
                 <address>{t(b.address,b.addressMl)}</address>
-                <p>{t("Call before visiting to confirm office hours and the entrance.","വരുന്നതിന് മുമ്പ് ഓഫീസ് സമയവും പ്രവേശനവഴിയും വിളിച്ച് ഉറപ്പാക്കാം.")}</p>
+                <p>{t("Office hours every day, including Sunday, 9 AM–6 PM (IST). Call for lesson times.","ഓഫീസ് ഞായറാഴ്ച ഉൾപ്പെടെ എല്ലാ ദിവസവും രാവിലെ 9 മണി മുതൽ വൈകുന്നേരം 6 മണി വരെ തുറന്നിരിക്കും. ക്ലാസ് സമയം അറിയാൻ വിളിക്കാം.")}</p>
                 <div className="actions">
                   <a className="reference-link" href={b.instagram}>Instagram</a>
                   {!b.coordinates && <a className="reference-link" href="https://www.google.com/maps/dir/?api=1&destination=Paint%20House%2C%20Nadamalika%20Road%2C%20Mannarkkad%2C%20Kerala%20678582">{t("Get directions to Paint House (landmark)","പെയിന്റ് ഹൗസിലേക്കുള്ള വഴി")}</a>}
