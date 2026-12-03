@@ -1,0 +1,44 @@
+name: QASWA build checks
+on:
+  push:
+    branches: [main, single-page-qa]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      APPROVED: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check
+      - run: npm run lint
+      - name: Smoke test both language homepages
+        run: |
+          npm start -- --port 3005 > /tmp/qaswa-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3005/ -o /tmp/qaswa-en.html; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3005/ml -o /tmp/qaswa-ml.html
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          for (const lang of ['en','ml']) {
+            const html = readFileSync('/tmp/qaswa-' + lang + '.html', 'utf8');
+            assert.match(html, /noindex/);
+            for (const id of ['home','about','courses','learner-license','road-signs','gallery','contact','privacy-policy']) {
+              assert.ok(html.includes('id="' + id + '"'), lang + ': missing ' + id);
+            }
+            assert.ok(!html.includes('href="tel:'));
+            assert.ok(!html.includes('href="https://wa.me/'));
+          }
+          JS
