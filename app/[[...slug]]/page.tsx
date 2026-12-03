@@ -162,6 +162,8 @@ export default async function Page(p: Props) {
     address: { "@type":"PostalAddress", streetAddress:b.street, addressLocality:b.locality, addressRegion:"Kerala", postalCode:"678582", addressCountry:"IN" },
     contactPoint: {"@type":"ContactPoint", telephone:b.secondary, contactType:"customer enquiries"},
     sameAs: [b.instagram],
+    geo: {"@type":"GeoCoordinates", latitude:Number(b.coordinates.split(",")[0]), longitude:Number(b.coordinates.split(",")[1])},
+    hasMap: "https://www.google.com/maps/search/?api=1&query="+b.coordinates,
     image: ["signboard","classroom","reception","demonstration"].map(id => base + "/" + id + ".webp"),
     telephone: b.phone,
     url: base,
@@ -447,6 +449,7 @@ export default async function Page(p: Props) {
                       {t("Get directions", "വഴി കാണുക")}
                     </a>
                     <iframe
+                      style={{width:"100%",maxWidth:"100%",border:0}}
                       title={b.name}
                       loading="lazy"
                       src={

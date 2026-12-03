@@ -9,7 +9,7 @@ export const b = {
   address: "First floor, Toot Centre Building, Nadamalika Road, above Paint House, near Mannarkkad Sub Registrar Office, Mannarkkad, Palakkad, Kerala 678582, India.",
   addressMl: "പാലക്കാട് ജില്ലയിലെ മണ്ണാർക്കാട് നടമാളിക റോഡിൽ സബ് രജിസ്ട്രാർ ഓഫീസിന് സമീപം, പെയിന്റ് ഹൗസിന് മുകളിൽ ടൂട്ട് സെന്റർ ബിൽഡിംഗിന്റെ ഒന്നാം നില. കേരളം, പിൻ 678582.",
   hours: "",
-  coordinates: "",
+  coordinates: "10.9945516,76.4618957",
   profile: "",
   car: false,
   bike: false,
