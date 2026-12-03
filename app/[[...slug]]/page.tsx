@@ -58,7 +58,7 @@ export async function generateMetadata(p: Props) {
     robots: { index: live, follow: live },
     alternates: {
       canonical: url,
-      languages: { "en-IN": path(i, 0), "ml-IN": path(i, 1) },
+      languages: { "en-IN": path(0, 0), "ml-IN": path(0, 1) },
     },
     icons: "/favicon.ico",
     openGraph: {
