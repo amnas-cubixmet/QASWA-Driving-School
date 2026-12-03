@@ -11,6 +11,9 @@ with sync_playwright() as p:
   assert t.goto(u).status==200
   assert t.locator('html').get_attribute('lang')==('ml' if '/ml' in u else 'en')
   assert t.locator('h1').count()==1
+  assert t.locator('meta[name=robots]').get_attribute('content').startswith('noindex')
+  for section in ['home','about','courses','learner-license','road-signs','gallery','contact','privacy-policy']:
+   assert t.locator('#'+section).count()==1
   for w in [320,360,375,390,414,768,1024,1440,1920]:
    t.set_viewport_size(dict(width=w,height=860))
    t.evaluate('async()=>{await document.fonts.ready;for(let im of document.images)im.loading="eager"}')
@@ -21,9 +24,12 @@ with sync_playwright() as p:
   print(u,'9 widths passed')
  for lang in ['', '/ml']:
   t.set_viewport_size(dict(width=360,height=800))
-  t.goto(root+lang+'/contact')
+  t.goto(root+lang+'/#contact' if not lang else root+lang+'#contact')
   t.locator('.mobile button').click()
   assert t.locator('.mobile nav').is_visible()
+  t.locator('.mobile nav a[href="#contact"]').click()
+  assert not t.locator('.mobile nav').is_visible()
+  t.locator('.mobile button').click()
   t.keyboard.press('Escape')
   assert not t.locator('.mobile nav').is_visible()
   t.locator('input').nth(0).fill('Test')
@@ -33,10 +39,10 @@ with sync_playwright() as p:
   t.locator('form button').click()
   assert 'Test' in t.locator('textarea[readonly]').input_value()
   assert t.locator('a[href^="tel:"],a[href*="wa.me"],iframe').count()==0
-  t.goto(root+lang+'/road-signs')
+  t.goto(root+lang+'/#road-signs' if not lang else root+lang+'#road-signs')
   for n in [1,0,2,0,1]: t.locator('.choice').nth(n).click()
-  assert '5 / 5' in t.locator('.panel h3').inner_text()
-  t.locator('.panel button').click()
+  assert '5 / 5' in t.locator('#road-signs .panel h3').inner_text()
+  t.locator('#road-signs .panel button').click()
   assert t.locator('.choice').count()==3
   for v in ['car-driving','two-wheeler']:assert t.request.get(root+lang+'/courses/'+v).status==404
  print('Both languages passed menu, form, quiz and publication checks')
