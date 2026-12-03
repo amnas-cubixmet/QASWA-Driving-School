@@ -1,7 +1,7 @@
 export type Pair = [string,string];
 export const categories: Record<string,Pair> = {mandatory:["Mandatory","നിർബന്ധിത ചിഹ്നങ്ങൾ"],prohibitory:["Prohibitory","നിരോധന ചിഹ്നങ്ങൾ"],direction:["Compulsory direction","നിർബന്ധിത ദിശ"],caution:["Cautionary","മുന്നറിയിപ്പ് ചിഹ്നങ്ങൾ"],information:["Informatory","വിവര ചിഹ്നങ്ങൾ"],signals:["Traffic lights","ട്രാഫിക് സിഗ്നലുകൾ"],police:["Police signals","പോലീസ് സിഗ്നലുകൾ"],driver:["Driver hand signals","ഡ്രൈവറുടെ കൈസിഗ്നലുകൾ"],markings:["Road markings","റോഡ് അടയാളങ്ങൾ"],railway:["Railway crossings","റെയിൽവേ ക്രോസിംഗുകൾ"],temporary:["Road works","റോഡ് പണി"],highway:["Highway guide signs","ദേശീയപാതയിലെ വഴിസൂചനകൾ"]};
 export const signSource = "https://traffic.delhipolice.gov.in/en/learn-road-signages-and-markings";
-export const rulesSource = "https://keralapolice.gov.in/storage/orders/iaps/cir-15-2018.pdf";
+export const rulesSource = "https://morth.gov.in/sites/default/files/Motor-Vehicle-Driving-Regulation-2017.pdf";
 export const cmvrSource = "https://morth.nic.in/sites/default/files/CMVR-chapter2.pdf";
 export const actSource = "https://www.indiacode.nic.in/handle/123456789/1798";
 export const officialPractice = "https://sarathi.parivahan.gov.in/sarathiservice/stateSelection.do";
@@ -59,8 +59,8 @@ export const signs: Sign[] = [
    "ഇരുദിശയിലും വാഹന നിരോധനം"
   ],
   "action": [
-   "Use another permitted road",
-   "അനുവദിച്ച മറ്റൊരു വഴി ഉപയോഗിക്കുക"
+   "Do not drive any vehicle into this road from either end",
+   "ഇരുവശത്തുനിന്നും ഈ റോഡിലേക്ക് വാഹനവുമായി പ്രവേശിക്കരുത്"
   ],
   "source": "signs"
  },
@@ -73,8 +73,8 @@ export const signs: Sign[] = [
    "വലത്തോട്ട് തിരിയരുത്"
   ],
   "action": [
-   "Choose a permitted direction instead",
-   "അനുവദിച്ച മറ്റൊരു ദിശ തിരഞ്ഞെടുക്കുക"
+   "Do not turn right here; choose a permitted route",
+   "ഇവിടെ വലത്തോട്ട് തിരിയരുത്; അനുവദിച്ച വഴി തിരഞ്ഞെടുക്കുക"
   ],
   "source": "signs"
  },
@@ -87,8 +87,8 @@ export const signs: Sign[] = [
    "ഇടത്തോട്ട് തിരിയരുത്"
   ],
   "action": [
-   "Continue in an allowed direction",
-   "അനുവദിച്ച ദിശയിൽ തുടരുക"
+   "Do not turn left here; choose a permitted route",
+   "ഇവിടെ ഇടത്തോട്ട് തിരിയരുത്; അനുവദിച്ച വഴി തിരഞ്ഞെടുക്കുക"
   ],
   "source": "signs"
  },
@@ -1267,5 +1267,173 @@ export const signs: Sign[] = [
    "വലത് കൈ നീട്ടി അർധവൃത്താകൃതിയിൽ മുന്നോട്ടും പിന്നോട്ടും വീശുക"
   ],
   "source": "rules"
+ },
+ {
+  "id": "one-way",
+  "category": "mandatory",
+  "art": "oneway:right",
+  "name": [
+   "One-way traffic",
+   "ഒറ്റദിശ ഗതാഗതം"
+  ],
+  "action": [
+   "Follow the indicated rightward one-way direction",
+   "സൂചിപ്പിച്ച വലത്തോട്ടുള്ള ഏകദിശാ ഗതാഗതം പാലിക്കുക"
+  ],
+  "source": "signs"
+ },
+ {
+  "id": "one-way-left",
+  "category": "mandatory",
+  "art": "oneway:left",
+  "name": [
+   "One-way traffic to the left",
+   "ഇടത്തോട്ടുള്ള ഒറ്റദിശ ഗതാഗതം"
+  ],
+  "action": [
+   "Follow the indicated left direction",
+   "സൂചിപ്പിച്ച ഇടത് ദിശയിൽ മാത്രം സഞ്ചരിക്കുക"
+  ],
+  "source": "signs"
+ },
+ {
+  "id": "load-limit",
+  "category": "mandatory",
+  "art": "limit:5t",
+  "name": [
+   "Weight limit 5 tonnes",
+   "ഭാരപരിധി 5 ടൺ"
+  ],
+  "action": [
+   "Do not enter with a vehicle exceeding the displayed weight limit",
+   "പ്രദർശിപ്പിച്ച ഭാരപരിധി കവിയുന്ന വാഹനവുമായി പ്രവേശിക്കരുത്"
+  ],
+  "source": "signs"
+ },
+ {
+  "id": "restriction-end",
+  "category": "mandatory",
+  "art": "end",
+  "name": [
+   "End of restriction",
+   "നിയന്ത്രണം അവസാനിക്കുന്നു"
+  ],
+  "action": [
+   "Recognise that the earlier signed restriction ends here; obey other rules",
+   "നേരത്തേ അടയാളപ്പെടുത്തിയ നിയന്ത്രണം ഇവിടെ അവസാനിക്കുന്നു; മറ്റ് നിയമങ്ങൾ പാലിക്കുക"
+  ],
+  "source": "signs"
+ },
+ {
+  "id": "compulsory-horn",
+  "category": "direction",
+  "art": "blue:horn",
+  "name": [
+   "Sound horn",
+   "ഹോൺ മുഴക്കുക"
+  ],
+  "action": [
+   "Give a short warning as directed",
+   "നിർദ്ദേശപ്രകാരം ചെറിയ മുന്നറിയിപ്പ് ഹോൺ മുഴക്കുക"
+  ],
+  "source": "signs"
+ },
+ {
+  "id": "cattle",
+  "category": "caution",
+  "art": "warn:cattle",
+  "name": [
+   "Cattle ahead",
+   "കന്നുകാലികൾ റോഡിലുണ്ടാകാം"
+  ],
+  "action": [
+   "Reduce speed and watch for animals",
+   "വേഗം കുറച്ച് മൃഗങ്ങളെ ശ്രദ്ധിക്കുക"
+  ],
+  "source": "signs"
+ },
+ {
+  "id": "falling-rocks",
+  "category": "caution",
+  "art": "warn:rocks",
+  "name": [
+   "Falling rocks",
+   "പാറക്കല്ലുകൾ വീഴാൻ സാധ്യത"
+  ],
+  "action": [
+   "Drive carefully and watch for debris",
+   "ശ്രദ്ധയോടെ ഓടിച്ച് റോഡിലെ പാറക്കല്ലുകൾ ശ്രദ്ധിക്കുക"
+  ],
+  "source": "signs"
+ },
+ {
+  "id": "ferry",
+  "category": "caution",
+  "art": "warn:ferry",
+  "name": [
+   "Ferry ahead",
+   "കടത്തുവള്ളം മുന്നിൽ"
+  ],
+  "action": [
+   "Slow and follow the ferry approach instructions",
+   "വേഗം കുറച്ച് കടത്തുകേന്ദ്രത്തിലെ നിർദ്ദേശങ്ങൾ പാലിക്കുക"
+  ],
+  "source": "signs"
+ },
+ {
+  "id": "median-gap",
+  "category": "caution",
+  "art": "warn:median",
+  "name": [
+   "Gap in median",
+   "റോഡ് വിഭജനത്തിൽ വിടവ്"
+  ],
+  "action": [
+   "Watch for crossing and turning vehicles",
+   "മുറിച്ചുകടക്കുന്ന വാഹനങ്ങളെയും തിരിയുന്ന വാഹനങ്ങളെയും ശ്രദ്ധിക്കുക"
+  ],
+  "source": "signs"
+ },
+ {
+  "id": "major-road",
+  "category": "caution",
+  "art": "warn:major",
+  "name": [
+   "Major road ahead",
+   "പ്രധാന റോഡ് മുന്നിൽ"
+  ],
+  "action": [
+   "Yield before entering the major road",
+   "പ്രധാന റോഡിലേക്ക് പ്രവേശിക്കുന്നതിന് മുമ്പ് വഴി നൽകുക"
+  ],
+  "source": "signs"
+ },
+ {
+  "id": "highway-destination",
+  "category": "highway",
+  "art": "guide:destination",
+  "name": [
+   "Advance destination sign",
+   "മുൻകൂട്ടിയുള്ള ലക്ഷ്യസ്ഥാന സൂചന"
+  ],
+  "action": [
+   "Read the route information and choose the correct lane early",
+   "വഴിവിവരങ്ങൾ വായിച്ച് നേരത്തേ ശരിയായ പാത തിരഞ്ഞെടുക്കുക"
+  ],
+  "source": "signs"
+ },
+ {
+  "id": "highway-direction",
+  "category": "highway",
+  "art": "guide:direction",
+  "name": [
+   "Directional guide sign",
+   "ദിശാസൂചക ബോർഡ്"
+  ],
+  "action": [
+   "Follow the indicated destination direction safely",
+   "സൂചിപ്പിച്ച ലക്ഷ്യസ്ഥാന ദിശയിൽ സുരക്ഷിതമായി പോകുക"
+  ],
+  "source": "signs"
  }
-,{"id":"one-way","category":"mandatory","art":"oneway:right","name":["One-way traffic","ഒറ്റദിശ ഗതാഗതം"],"action":["Follow the permitted direction only","അനുവദിച്ച ദിശയിൽ മാത്രം സഞ്ചരിക്കുക"],"source":"signs"},{"id":"one-way-left","category":"mandatory","art":"oneway:left","name":["One-way traffic to the left","ഇടത്തോട്ടുള്ള ഒറ്റദിശ ഗതാഗതം"],"action":["Follow the indicated left direction","സൂചിപ്പിച്ച ഇടത് ദിശയിൽ മാത്രം സഞ്ചരിക്കുക"],"source":"signs"},{"id":"load-limit","category":"mandatory","art":"limit:5t","name":["Weight limit 5 tonnes","ഭാരപരിധി 5 ടൺ"],"action":["Do not enter with a vehicle exceeding the displayed weight limit","പ്രദർശിപ്പിച്ച ഭാരപരിധി കവിയുന്ന വാഹനവുമായി പ്രവേശിക്കരുത്"],"source":"signs"},{"id":"restriction-end","category":"mandatory","art":"end","name":["End of restriction","നിയന്ത്രണം അവസാനിക്കുന്നു"],"action":["Continue subject to all other applicable rules","മറ്റ് ബാധകമായ നിയമങ്ങൾ പാലിച്ച് മുന്നോട്ട് പോകുക"],"source":"signs"},{"id":"compulsory-horn","category":"direction","art":"blue:horn","name":["Sound horn","ഹോൺ മുഴക്കുക"],"action":["Give a short warning as directed","നിർദ്ദേശപ്രകാരം ചെറിയ മുന്നറിയിപ്പ് ഹോൺ മുഴക്കുക"],"source":"signs"},{"id":"cattle","category":"caution","art":"warn:cattle","name":["Cattle ahead","കന്നുകാലികൾ റോഡിലുണ്ടാകാം"],"action":["Reduce speed and watch for animals","വേഗം കുറച്ച് മൃഗങ്ങളെ ശ്രദ്ധിക്കുക"],"source":"signs"},{"id":"falling-rocks","category":"caution","art":"warn:rocks","name":["Falling rocks","പാറക്കല്ലുകൾ വീഴാൻ സാധ്യത"],"action":["Drive carefully and watch for debris","ശ്രദ്ധയോടെ ഓടിച്ച് റോഡിലെ പാറക്കല്ലുകൾ ശ്രദ്ധിക്കുക"],"source":"signs"},{"id":"ferry","category":"caution","art":"warn:ferry","name":["Ferry ahead","കടത്തുവള്ളം മുന്നിൽ"],"action":["Slow and follow the ferry approach instructions","വേഗം കുറച്ച് കടത്തുകേന്ദ്രത്തിലെ നിർദ്ദേശങ്ങൾ പാലിക്കുക"],"source":"signs"},{"id":"median-gap","category":"caution","art":"warn:median","name":["Gap in median","റോഡ് വിഭജനത്തിൽ വിടവ്"],"action":["Watch for crossing and turning vehicles","മുറിച്ചുകടക്കുന്ന വാഹനങ്ങളെയും തിരിയുന്ന വാഹനങ്ങളെയും ശ്രദ്ധിക്കുക"],"source":"signs"},{"id":"major-road","category":"caution","art":"warn:major","name":["Major road ahead","പ്രധാന റോഡ് മുന്നിൽ"],"action":["Yield before entering the major road","പ്രധാന റോഡിലേക്ക് പ്രവേശിക്കുന്നതിന് മുമ്പ് വഴി നൽകുക"],"source":"signs"},{"id":"highway-destination","category":"highway","art":"guide:destination","name":["Advance destination sign","മുൻകൂട്ടിയുള്ള ലക്ഷ്യസ്ഥാന സൂചന"],"action":["Read the route information and choose the correct lane early","വഴിവിവരങ്ങൾ വായിച്ച് നേരത്തേ ശരിയായ പാത തിരഞ്ഞെടുക്കുക"],"source":"signs"},{"id":"highway-direction","category":"highway","art":"guide:direction","name":["Directional guide sign","ദിശാസൂചക ബോർഡ്"],"action":["Follow the indicated destination direction safely","സൂചിപ്പിച്ച ലക്ഷ്യസ്ഥാന ദിശയിൽ സുരക്ഷിതമായി പോകുക"],"source":"signs"}].map(s=>({...s,name:s.name as Pair,action:s.action as Pair,source:s.source==="rules"?rulesSource:signSource}));
+].map(s=>({...s,name:s.name as Pair,action:s.action as Pair,source:s.source==="rules"?rulesSource:signSource}));
