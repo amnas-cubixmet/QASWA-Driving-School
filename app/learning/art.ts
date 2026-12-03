@@ -47,6 +47,12 @@ function icon(k:string,c=black):string{
  dip:line("M25 58 H34 Q40 72 50 72 Q60 72 66 58 H75",c,6),
  hump:line("M24 72 H34 Q50 42 66 72 H76",c,6),
  gravel:fill("M22 70 L78 70 78 78 22 78 Z",c)+[ [35,61],[43,56],[55,64],[62,48],[69,58],[51,43]].map(([x,y])=>circle(x,y,3,c)).join(""),
+ cattle:fill("M23 48 L27 39 H34 L39 46 H62 L69 40 77 42 79 52 73 58 66 57 64 68 67 77 61 77 57 63 H39 L36 77 H30 L31 60 25 56 Z",c)+line("M26 47 L20 39",c,3),
+ rocks:fill("M68 29 L48 77 H83 V29 Z",c)+fill("M34 41 L42 33 49 41 42 50 Z M23 61 L33 53 40 62 31 71 Z M42 67 L49 60 57 69 51 77 Z",c),
+ ferry:line("M23 64 H77 L64 76 H35 Z M32 57 H68 M43 57 V42 H63 V57 M21 81 Q29 76 37 81 T53 81 T69 81 T85 81",c,4),
+ median:line("M34 75 V55 M34 41 V32 M66 75 V55 M66 41 V32 M34 55 H66 M34 41 H66",c,5),
+ major:line("M28 43 H72",c,13)+line("M50 50 V78",c,5),
+ railgate:line("M27 77 V42 M73 77 V42 M27 46 H73 M27 70 H73 M35 47 L65 69 M65 47 L35 69 M43 47 V69 M57 47 V69",c,4),
  barrier:line("M29 70 V46 M71 70 V46 M27 49 H73 M38 49 L47 61 M56 49 L65 61",c,5),
  train:rect(31,38,38,30,c,5)+rect(38,43,24,12,"white",2)+circle(42,62,3,"white")+circle(58,62,3,"white")+line("M38 68 L29 77 M62 68 L71 77 M34 74 H66",c,4),
  fuel:rect(33,26,30,49,c,3)+rect(39,33,18,16,"white",2)+line("M63 42 Q75 38 75 54 V68 Q75 75 69 75 H63 M28 77 H68",c,4),
@@ -86,6 +92,9 @@ export function signSvg(sign:Sign){
  case "noentry":s=circle(50,50,46,red)+rect(18,43,64,14,"white",2);break;
  case "empty":case "limit":case "ban":s=circle(50,50,47,red)+circle(50,50,37,"white")+(type==="limit"?label(k,50,62,34):type==="ban"?icon(k)+line("M20 20 L80 80",red,8):"");break;
  case "noparking":case "nostopping":s=circle(50,50,47,red)+circle(50,50,37,blue)+line("M20 20 L80 80",red,8)+(type==="nostopping"?line("M80 20 L20 80",red,8):"");break;
+ case "oneway":s=rect(4,28,92,44,blue,2)+line(k==="left"?"M80 50 H20 M36 34 L20 50 36 66":"M20 50 H80 M64 34 L80 50 64 66","white",7);break;
+ case "end":s=circle(50,50,46,black)+circle(50,50,42,"white")+line("M20 80 L80 20","#777",9);break;
+ case "guide":s=rect(3,18,94,64,"#16713f",2)+label(k==="destination"?"KOCHI":"NH 66",50,41,12,"white")+label(k==="destination"?"24 km":"Kochi",50,59,12,"white")+line(k==="destination"?"M17 67 V29 M11 35 L17 29 23 35":"M69 66 H87 M81 60 L87 66 81 72","white",3);break;
  case "blue":s=circle(50,50,46,blue)+icon(k,"white");break;
  case "warn":s=fill("M50 3 L98 91 H2 Z",red)+fill("M50 18 L84 82 H16 Z","white")+transform(icon(k),"translate(11 14) scale(.78)");break;
  case "info":s=rect(4,4,92,92,blue,4)+(k==="P"?label("P",50,73,66,"white"):k==="H"?label("H",50,71,61,"white"):k==="dead"||k==="deadside"?icon(k,"white"):rect(15,14,70,72,"white",2)+icon(k));break;
