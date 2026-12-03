@@ -142,6 +142,24 @@ jobs:
             await page.getByRole('button',{name:'ആവർത്തന പരിശീലനം തുടങ്ങുക',exact:true}).click();
             await page.locator('.lp-exam').waitFor();
             await fit();
+            await page.goto(base+'/signs-practice/practice-test');
+            page.once('dialog',d=>d.accept());
+            await page.getByRole('button',{name:'Cancel attempt',exact:true}).click();
+            await page.getByRole('button',{name:'Start 30-second mock',exact:true}).click();
+            await page.locator('.lp-exam').waitFor();
+            assert.ok(await page.getByRole('button',{name:'Previous',exact:true}).isDisabled());
+            await page.evaluate(()=>{
+              const key='qaswa.practice.v1';
+              const state=JSON.parse(localStorage.getItem(key));
+              state.session.questionDeadline=Date.now()-1000;
+              localStorage.setItem(key,JSON.stringify(state));
+            });
+            await page.reload();
+            await page.waitForFunction(()=>document.querySelector('.lp-exam')?.textContent?.includes('2 / 30'));
+            await page.locator('.lp-language').click();
+            await page.waitForURL('**/ml/signs-practice/practice-test');
+            await page.waitForFunction(()=>document.querySelector('.lp-exam')?.textContent?.includes('2 / 30'));
+            await fit();
             assert.deepEqual(errors,[]);
             console.log('320px layout, bilingual filters and flashcards, test answer persistence, timer, grading, history and revision passed.');
           }finally{await browser.close();}
