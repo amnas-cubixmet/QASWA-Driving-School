@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -9,7 +9,6 @@ import {
   CarFront,
   ClipboardCheck,
   MessageCircle,
-  ChevronRight,
   Phone,
 } from "lucide-react";
 import {
@@ -25,6 +24,8 @@ import {
 } from "../business";
 import { descriptions as desc, faq, sources } from "../copy";
 import { Mobile, Form, Quiz } from "../interactive";
+const sectionIds = ["home", "about", "courses", "learner-license", "gallery", "contact", "driving-test", "road-signs", "privacy-policy", "car-driving", "two-wheeler"];
+const anchor = (j: number) => "#" + sectionIds[j];
 type Props = { params: Promise<{ slug?: string[] }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -42,14 +43,14 @@ async function read(p: Props) {
   return { i, m };
 }
 export async function generateMetadata(p: Props) {
-  const { i, m } = await read(p),
+  const { m } = await read(p),
     title = [
-      i ? titles[i][m] : m ? "ഡ്രൈവിംഗ് പരിശീലനം" : "Driver training",
+      m ? "ഡ്രൈവിംഗ് പരിശീലനം" : "Driver training",
       b.name,
       b.locality || "Kerala",
     ].join(" | "),
-    description = desc[i][m],
-    url = path(i, m);
+    description = desc[0][m],
+    url = path(0, m);
   return {
     title,
     description,
@@ -71,9 +72,10 @@ export async function generateMetadata(p: Props) {
   };
 }
 export default async function Page(p: Props) {
-  const { i, m } = await read(p),
-    t = (en: string, ml: string) => (m ? ml : en),
-    u = (j: number) => path(j, m),
+  const { i, m } = await read(p);
+  if (i !== 0) redirect(path(0, m) + anchor(i));
+  const t = (en: string, ml: string) => (m ? ml : en),
+    u = anchor,
     name = (j: number) => titles[j][m];
   const action = (j: number, s = name(j), cls = "btn") => (
     <a className={cls} href={u(j)}>
@@ -85,7 +87,7 @@ export default async function Page(p: Props) {
     nav = (
       <nav>
         {titles.slice(0, 6).map((_, j) => (
-          <a key={j} href={u(j)} aria-current={j === i ? "page" : undefined}>
+          <a key={j} href={u(j)}>
             {name(j)}
           </a>
         ))}
@@ -160,16 +162,12 @@ export default async function Page(p: Props) {
   };
   const graph = [
     school,
-    ...(i >= 9
-      ? [
-          {
-            "@type": "Course",
-            name: name(i),
-            description: desc[i][m],
-            provider: { "@id": school["@id"] },
-          },
-        ]
-      : []),
+    ...cards.map((j) => ({
+      "@type": "Course",
+      name: name(j),
+      description: desc[j][m],
+      provider: { "@id": school["@id"] },
+    })),
   ];
   const chat = b.whatsapp && (
     <a className="btn chat" href={wa(hello[m])}>
@@ -208,7 +206,7 @@ export default async function Page(p: Props) {
             />
           </a>
           {nav}
-          <a className="language" lang={m ? "en" : "ml"} href={path(i, 1 - m)}>
+          <a className="language" lang={m ? "en" : "ml"} href={path(0, 1 - m)}>
             <Languages size={17} />
             {m ? "English" : "മലയാളം"}
           </a>
@@ -217,9 +215,7 @@ export default async function Page(p: Props) {
         </div>
       </header>
       <main>
-        {i === 0 ? (
-          <>
-            <div className="hero">
+        <div className="hero" id="home">
               <div className="visual">
                 <Image
                   src="/0.webp"
@@ -273,35 +269,14 @@ export default async function Page(p: Props) {
                 </div>
               </div>
             </div>
-            {quick}
-          </>
-        ) : (
-          <div className="banner">
-            <div className="wrap">
-              <div className="crumb">
-                <a href={u(0)}>{name(0)}</a>
-                <ChevronRight size={15} />
-                {i >= 9 && (
-                  <>
-                    <a href={u(2)}>{name(2)}</a>
-                    <ChevronRight size={15} />
-                  </>
-                )}
-                {name(i)}
-              </div>
-              <h1>{name(i)}</h1>
-              <p>{desc[i][m]}</p>
-            </div>
-          </div>
-        )}
+        {quick}
         <div className="wrap">
-          {[0, 1, 2, 9, 10].includes(i) && (
-            <section className="split">
-              <div>{photo(i === 10 ? 2 : i === 1 ? 4 : 1)}</div>
+            <section className="split" id="about">
+              <div>{photo(4)}</div>
               <div>
                 <div className="tag">{t("Getting started", "ആദ്യപടി")}</div>
                 <h2>{t("Plan your first lesson", "ആദ്യ ക്ലാസിന് തയ്യാറാകാം")}</h2>
-                <p>{i === 2 ? faq[0][1][m] : desc[2][m]}</p>
+                <p>{desc[1][m]}</p>
                 <ol>
                   {(m
                     ? [
@@ -324,73 +299,44 @@ export default async function Page(p: Props) {
                 {action(5, ask)}
               </div>
             </section>
-          )}
-          {[0, 2].includes(i) && cards.length > 0 && (
-            <section>
+            <section id="courses">
               <h2>{name(2)}</h2>
-              <div className="split">
+              <p>{desc[2][m]}</p>
+              <p>{faq[0][1][m]}</p>
+              {cards.length > 0 && <div className="split">
                 {cards.map((j) => (
-                  <article className="panel" key={j}>
+                  <article className="panel" key={j} id={sectionIds[j]}>
                     {photo(j - 8)}
                     <h3>
-                      <a href={u(j)}>{name(j)} ↗</a>
+                      {name(j)}
                     </h3>
                     <p>{desc[j][m]}</p>
                     {action(5, ask)}
                   </article>
                 ))}
-              </div>
+              </div>}
+              {action(5, ask)}
             </section>
-          )}
-          {[0, 1].includes(i) && (
             <section className="panel">
               <h2>{t("Study in your language", "നിങ്ങളുടെ ഭാഷയിൽ പഠിക്കാം")}</h2>
-              <p>{i === 0 ? desc[1][m] : desc[7][m]}</p>
+              <p>{desc[7][m]}</p>
               <div className="actions">
                 {action(7)}
-                {action(i === 0 ? 1 : 3, name(i === 0 ? 1 : 3), "link")}
+                {action(3, name(3), "link")}
               </div>
             </section>
-          )}
-          {[0, 4].includes(i) && (
-            <section>
-              {!i && (
-                <>
-                  <h2>{t("Learning in pictures", "പഠനം ചിത്രങ്ങളിലൂടെ")}</h2>
-                  <p>{desc[4][m]}</p>
-                </>
-              )}
-              <div className="split">
-                {(i ? [0, 1, 2, 3, 4] : [3, 4]).map((j) => (
-                  <figure key={j}>
-                    {photo(j)}
-                    <figcaption>{alt[j]}</figcaption>
-                  </figure>
-                ))}
-              </div>
-              {!i && action(4, name(4), "link")}
-            </section>
-          )}
-          {[0, 2].includes(i) && (
-            <section className="narrow">
-              <h2>{t("Common questions", "പതിവ് ചോദ്യങ്ങൾ")}</h2>
-              {faq.map(([q, a]) => (
-                <details key={q[0]}>
-                  <summary>{q[m]}</summary>
-                  <p>{a[m]}</p>
-                </details>
-              ))}
-              {action(3, name(3), "link")}
-            </section>
-          )}
-          {[3, 6].includes(i) && (
-            <section className="narrow">
-              {(i === 3 ? [3, 4, 5] : [6]).map((j) => (
+            <section className="narrow" id="learner-license">
+              <h2>{name(3)}</h2>
+              {[3, 4, 5].map((j) => (
                 <article key={j}>
                   <h3>{faq[j][0][m]}</h3>
                   <p>{faq[j][1][m]}</p>
                 </article>
               ))}
+              <h3 id="driving-test">
+                {name(6)}
+              </h3>
+              <p>{faq[6][1][m]}</p>
               <h3>
                 {t(
                   "From learner to driver",
@@ -436,9 +382,8 @@ export default async function Page(p: Props) {
                 )}
               </p>
             </section>
-          )}
-          {i === 7 && (
-            <section className="narrow">
+            <section className="narrow" id="road-signs">
+              <h2>{name(7)}</h2>
               <div className="signs">
                 {(m
                   ? ["നിർത്തുക", "പ്രവേശനമില്ല", "വഴി നൽകുക"]
@@ -460,9 +405,6 @@ export default async function Page(p: Props) {
               </p>
               <Quiz m={m} />
             </section>
-          )}
-          {[3, 6, 7].includes(i) && (
-            <>
               <section className="narrow">
                 <h3>{t("Official references", "ഔദ്യോഗിക വിവരങ്ങൾ")}</h3>
                 <div className="actions">
@@ -473,21 +415,29 @@ export default async function Page(p: Props) {
                   ))}
                 </div>
               </section>
-              {quick}
-            </>
-          )}
-          {i === 8 && (
-            <section className="narrow">
-              <p>
-                {t(
-                  "The form builds a draft in your browser. The site does not save enquiries or quiz answers. Opening WhatsApp passes the draft in a link that may remain in browser history. Sending it shares the details with the school for a reply. Contact the school about deletion. External services including Google Maps may receive your IP address and use cookies. Hosting providers may log requests.",
-                  "സന്ദേശം നിങ്ങളുടെ ബ്രൗസറിലാണ് തയ്യാറാകുന്നത്. ഈ സൈറ്റ് സന്ദേശമോ പരീക്ഷയിലെ ഉത്തരങ്ങളോ സൂക്ഷിക്കില്ല. WhatsApp തുറക്കുമ്പോൾ സന്ദേശം ലിങ്കിലൂടെ കൈമാറും. ലിങ്ക് ബ്രൗസർ ചരിത്രത്തിൽ ശേഷിക്കാം. അയച്ചാൽ മറുപടി നൽകാൻ സ്കൂളിന് വിവരങ്ങൾ ലഭിക്കും. അവ നീക്കാൻ സ്കൂളുമായി ബന്ധപ്പെടുക. Google Maps പോലുള്ള സേവനങ്ങൾക്ക് IP വിലാസം ലഭിക്കാം, കുക്കികൾ ഉപയോഗിക്കാം. ഹോസ്റ്റിംഗ് സേവനം സന്ദർശന വിവരങ്ങൾ രേഖപ്പെടുത്തിയേക്കാം.",
-                )}
-              </p>
+            <section id="gallery">
+                  <h2>{t("Learning in pictures", "പഠനം ചിത്രങ്ങളിലൂടെ")}</h2>
+                  <p>{desc[4][m]}</p>
+              <div className="split">
+                {[0, 1, 2, 3, 4].map((j) => (
+                  <figure key={j}>
+                    {photo(j)}
+                    <figcaption>{alt[j]}</figcaption>
+                  </figure>
+                ))}
+              </div>
             </section>
-          )}
-          {[0, 5].includes(i) && (
-            <section className="split contact">
+            <section className="narrow" id="faq">
+              <h2>{t("Common questions", "പതിവ് ചോദ്യങ്ങൾ")}</h2>
+              {faq.map(([q, a]) => (
+                <details key={q[0]}>
+                  <summary>{q[m]}</summary>
+                  <p>{a[m]}</p>
+                </details>
+              ))}
+              {action(3, name(3), "link")}
+            </section>
+            <section className="split contact" id="contact">
               <div>
                 <h2>{t("Admission enquiries", "അഡ്മിഷൻ വിവരങ്ങൾ")}</h2>
                 <p>
@@ -536,7 +486,15 @@ export default async function Page(p: Props) {
               </div>
               <Form m={m} />
             </section>
-          )}
+            <section className="narrow" id="privacy-policy">
+              <h2>{name(8)}</h2>
+              <p>
+                {t(
+                  "The form builds a draft in your browser. The site does not save enquiries or quiz answers. Opening WhatsApp passes the draft in a link that may remain in browser history. Sending it shares the details with the school for a reply. Contact the school about deletion. External services including Google Maps may receive your IP address and use cookies. Hosting providers may log requests.",
+                  "സന്ദേശം നിങ്ങളുടെ ബ്രൗസറിലാണ് തയ്യാറാകുന്നത്. ഈ സൈറ്റ് സന്ദേശമോ പരീക്ഷയിലെ ഉത്തരങ്ങളോ സൂക്ഷിക്കില്ല. WhatsApp തുറക്കുമ്പോൾ സന്ദേശം ലിങ്കിലൂടെ കൈമാറും. ലിങ്ക് ബ്രൗസർ ചരിത്രത്തിൽ ശേഷിക്കാം. അയച്ചാൽ മറുപടി നൽകാൻ സ്കൂളിന് വിവരങ്ങൾ ലഭിക്കും. അവ നീക്കാൻ സ്കൂളുമായി ബന്ധപ്പെടുക. Google Maps പോലുള്ള സേവനങ്ങൾക്ക് IP വിലാസം ലഭിക്കാം, കുക്കികൾ ഉപയോഗിക്കാം. ഹോസ്റ്റിംഗ് സേവനം സന്ദർശന വിവരങ്ങൾ രേഖപ്പെടുത്തിയേക്കാം.",
+                )}
+              </p>
+            </section>
         </div>
       </main>
       <footer>
